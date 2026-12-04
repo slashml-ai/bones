@@ -1,0 +1,219 @@
+{
+  "name": "slashml-bones-guardian",
+  "version": "1.0.0",
+  "displayName": "/ ml Kiro Observatory",
+  "description": "Full-stack Kiro Crew observability and governed cloud memory control plane: live SHA-256 Security Event Log verification, recurring-failure-to-guardrail compiler, local vs. cloud memory telemetry, PreToolUse blocking, storage-layer RBAC, inline secret/PHI redaction, and GDPR Art. 17 erasure powered by / ml (SlashML).",
+  "author": "SlashML (/ ml)",
+  "license": "Apache-2.0",
+  "platform": {
+    "os": [
+      "macos",
+      "linux",
+      "windows"
+    ]
+  },
+  "credentialMasks": [
+    "state/"
+  ],
+  "backend": {
+    "entryPoint": "backend/server.mjs",
+    "type": "node",
+    "port": "auto",
+    "healthCheck": "/health"
+  },
+  "ui": {
+    "entry": "index.mjs",
+    "pages": [
+      {
+        "route": "/apps/slashml-bones-guardian",
+        "label": "Observatory",
+        "icon": "Radar",
+        "group": "Apps"
+      }
+    ]
+  },
+  "contributes": {
+    "sessionControls": [
+      {
+        "id": "slashml-vault-chip",
+        "entryPoint": "session-control.mjs",
+        "label": "/ ml Observatory",
+        "icon": "ShieldCheck",
+        "statusPath": "status"
+      }
+    ],
+    "panelTabs": [
+      {
+        "id": "vault-inspector",
+        "title": "/ ml Vault",
+        "menuLabel": "/ ml Cloud Vault Inspector",
+        "menuDescription": "Live semantic recall, standing rules, and reversible forget/undo beside chat",
+        "icon": "Database",
+        "entry": "panel-tab.mjs"
+      }
+    ],
+    "commands": [
+      {
+        "id": "localize-bug",
+        "title": "Localize Symptom-Only Bug (/ ml)",
+        "subtitle": "Rank candidate files via behavioral code search before scanning",
+        "icon": "Bug",
+        "keywords": [
+          "slashml",
+          "bug",
+          "triage",
+          "localize",
+          "incident"
+        ],
+        "agent": "guardian-investigator",
+        "argument": {
+          "kind": "text",
+          "placeholder": "Describe the symptom (e.g. duplicate payment capture on retry)...",
+          "hint": "Calls / ml find_bug_candidates first"
+        },
+        "prompt": "Use / ml find_bug_candidates and search_memories FIRST to localize this symptom-only bug report and check standing guardrails before editing any file: {argument}",
+        "autoSend": false
+      },
+      {
+        "id": "recall-guardrails",
+        "title": "Recall Standing Guardrails (/ ml)",
+        "subtitle": "Fetch active cross-container rules and superseded policies",
+        "icon": "ShieldCheck",
+        "keywords": [
+          "slashml",
+          "rules",
+          "guardrails",
+          "memory",
+          "policy"
+        ],
+        "agent": "guardian-investigator",
+        "argument": {
+          "kind": "text",
+          "placeholder": "Topic, service, or customer policy to recall...",
+          "hint": "Searches live / ml Cloud Memory"
+        },
+        "prompt": "Call search_memories on / ml Cloud Memory to retrieve all active standing rules and superseded policy notes relevant to: {argument}. Highlight any conflicts or active freeze windows.",
+        "autoSend": false
+      },
+      {
+        "id": "triage-sel-failures",
+        "title": "Triage Recurring Kiro Failures (/ ml)",
+        "subtitle": "Investigate a Kiro SEL failure signature and compile a standing guardrail",
+        "icon": "Activity",
+        "keywords": [
+          "slashml",
+          "observatory",
+          "sel",
+          "failure",
+          "audit",
+          "guardrail"
+        ],
+        "agent": "guardian-investigator",
+        "argument": {
+          "kind": "text",
+          "placeholder": "Failure signature or tool error from Kiro Observatory...",
+          "hint": "Proposes a verified / ml PreToolUse guardrail"
+        },
+        "prompt": "Investigate this recurring failure detected in Kiro Crew's Security Event Log, cross-check existing standing rules in / ml Cloud Memory, identify the root cause, and draft a concise STANDING RULE to prevent recurrence: {argument}",
+        "autoSend": false
+      },
+      {
+        "id": "gdpr-audit",
+        "title": "Run GDPR & Redaction Audit (/ ml)",
+        "subtitle": "Verify inline scrubbing, reversible undo, and Art. 17 erasure",
+        "icon": "Lock",
+        "keywords": [
+          "slashml",
+          "gdpr",
+          "compliance",
+          "dpo",
+          "redact",
+          "purge"
+        ],
+        "agent": "guardian-compliance",
+        "argument": {
+          "kind": "text",
+          "placeholder": "Account name or namespace to audit...",
+          "hint": "Dispatches to guardian-compliance DPO"
+        },
+        "prompt": "Run a compliance and memory hygiene audit via / ml Cloud Memory for: {argument}. Check for stale policy conflicts, confirm zero unredacted secrets/PHI, and report erasure readiness.",
+        "autoSend": false
+      }
+    ]
+  },
+  "agents": [
+    "agents/guardian-investigator.json",
+    "agents/guardian-compliance.json"
+  ],
+  "skills": [
+    "skills/ml-memory"
+  ],
+  "mcpServers": {
+    "ml-memory": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@slashml/memory@latest"
+      ]
+    }
+  },
+  "crons": [
+    {
+      "name": "nightly-guardrail-audit",
+      "cron_expr": "0 8 * * 1-5",
+      "message": "Audit active repository standing rules and enterprise account policies in / ml Cloud Memory and flag any unresolved conflicts or unredacted alerts.",
+      "agent": "guardian-compliance"
+    }
+  ],
+  "permissions": {
+    "api": [
+      "/apps/slashml-bones-guardian/api",
+      "/api/agents",
+      "/api/status",
+      "/api/crons",
+      "/api/hooks",
+      "/api/sel/events",
+      "/api/sel/verify",
+      "/api/sel/recurring-failures",
+      "/api/security/posture",
+      "/api/sessions",
+      "/api/sessions/health",
+      "/api/usage",
+      "/api/memory/observability"
+    ],
+    "events": [
+      "agent:status",
+      "slots",
+      "notification"
+    ],
+    "mcpTools": [
+      "find_bug_candidates",
+      "search_code_by_behavior",
+      "search_memories",
+      "get_memories",
+      "forget_memory"
+    ],
+    "storage": true,
+    "cron": true,
+    "network": true
+  },
+  "tags": [
+    "observability",
+    "memory",
+    "security",
+    "compliance",
+    "gdpr",
+    "triage"
+  ],
+  "highlights": [
+    "Live Kiro Crew Flight Recorder: SHA-256 Security Event Log integrity verification, filterable audit stream, session/slot health, and security posture matrix",
+    "Closed-loop Recurring Failure Compiler: turn Kiro Crew SEL failure clusters into / ml Cloud Memory standing rules with 1 click so PreToolUse hooks block repeats",
+    "Side-by-side Local vs. / ml Cloud Memory Observatory with semantic search, inline redaction, 1-click Forget (undo_token), Undo Restore, and GDPR Art. 17 Purge"
+  ],
+  "useCases": [
+    "Observe live Kiro Crew sessions, verify SHA-256 security audit integrity, compile recurring failures into / ml PreToolUse rules, and govern cloud memory directly inside Kiro Crew."
+  ],
+  "configuration": [
+    "Open the Observatory sidebar page -> Fleet & Operations tab -> Connection Settings (or export SLASHML_API_KEY in the gateway environment) to connect to https://api.slashml.ai."
+  ]
+}

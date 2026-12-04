@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.env
+.env.local
+.DS_Store
+*.log
+
+# IMPORTANT: Never ignore .kiro/ (required committed Kiro specs, steering, hooks, and mcp.json)
+!.kiro/

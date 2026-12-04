@@ -1,0 +1,23 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "slashml-memory-power",
+  "version": "1.0.0",
+  "description": "Shared sub-millisecond cloud memory, behavioral code search, zero-identifier bug localization, inline compliance redaction, per-agent read/write scoping, and surgical GDPR erasure for Kiro Crew swarms powered by / ml (SlashML).",
+  "author": {
+    "name": "SlashML (/ ml)",
+    "email": "enterprise@slashml.ai"
+  },
+  "keywords": [
+    "memory",
+    "slashml",
+    "ml-memory",
+    "bug-localization",
+    "code-search",
+    "multi-agent",
+    "redaction",
+    "gdpr",
+    "guardrails",
+    "kiro-crew"
+  ],
+  "repository": "https://github.com/slashml-ai/bones"
+}

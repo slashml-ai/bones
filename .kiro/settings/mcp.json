@@ -1,0 +1,30 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
+  "mcpServers": {
+    "ml-memory": {
+      "type": "http",
+      "url": "https://api.slashml.ai/mcp",
+      "headers": {
+        "Authorization": "Bearer ${SLASHML_API_KEY}"
+      },
+      "autoApprove": [
+        "search_memories",
+        "search_code_by_behavior",
+        "find_bug_candidates",
+        "get_memories"
+      ]
+    },
+    "ml-memory-stdio": {
+      "type": "stdio",
+      "command": "npx",
+      "args": [
+        "-y",
+        "@slashml/memory@latest"
+      ],
+      "env": {
+        "SLASHML_API_KEY": "${SLASHML_API_KEY}"
+      },
+      "disabled": true
+    }
+  }
+}

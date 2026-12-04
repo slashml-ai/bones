@@ -1,0 +1,22 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+    "outDir": "dist",
+    "rootDir": ".",
+    "strict": true,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "declaration": true,
+    "sourceMap": true
+  },
+  "include": [
+    "packages/bones-core/src/**/*.ts",
+    "apps/necromancer-crew/src/**/*.ts",
+    "apps/grimoire-crew/src/**/*.ts",
+    "apps/swarm-warroom/src/**/*.ts",
+    "apps/gateway/src/**/*.ts"
+  ],
+  "exclude": ["node_modules", "dist"]
+}

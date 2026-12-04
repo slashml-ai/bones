@@ -1,0 +1,32 @@
+{
+  "name": "slashml-bones",
+  "version": "0.1.0",
+  "description": "Bones: Lean Kiro IDE + Kiro Crew multi-agent skeleton powered by / ml (SlashML) shared cloud memory, driving Necromancer Crew and Grimoire Crew.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "homepage": "https://slashml.ai",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/slashml-ai/bones.git"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "dev:necromancer": "npm run build && node --no-warnings dist/apps/necromancer-crew/src/server.js",
+    "dev:grimoire": "npm run build && node --no-warnings dist/apps/grimoire-crew/src/server.js",
+    "dev:swarm": "npm run build && node --no-warnings dist/apps/swarm-warroom/src/server.js",
+    "start:gateway": "npm run build && node --no-warnings dist/apps/gateway/src/server.js",
+    "bench:vs-sqlite": "npm run build && node --no-warnings scripts/bench-vs-sqlite.mjs",
+    "test": "npm run build && node --no-warnings --test tests/bones.test.mjs tests/swarm.test.mjs"
+  },
+  "dependencies": {
+    "@slashml/memory": "^1.0.16",
+    "typescript": "^5.7.2"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0"
+  }
+}

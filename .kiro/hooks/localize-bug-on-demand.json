@@ -1,0 +1,15 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "localize-bug-on-demand",
+      "description": "Use / ml behavioral bug localization (find_bug_candidates) BEFORE recursive grep when investigating symptom-only bug reports.",
+      "trigger": "UserPromptSubmit",
+      "matcher": "(bug|hang|double.?charge|outage|incident|error|crash)",
+      "action": {
+        "type": "agent",
+        "prompt": "Use the ml-memory MCP tool find_bug_candidates (followed by search_code_by_behavior if needed) on the user's symptom description BEFORE running grep or scanning files. Report the ranked candidate files and symbols."
+      }
+    }
+  ]
+}

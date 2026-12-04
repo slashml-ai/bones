@@ -1,0 +1,15 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "sync-steering-to-slashml",
+      "description": "Sync updated Kiro steering rules into / ml (SlashML) cloud memory so rules persist across teammates, fresh containers, and Kiro Crew workers.",
+      "trigger": "PostFileSave",
+      "matcher": "^\\.kiro/steering/.*\\.md$",
+      "action": {
+        "type": "agent",
+        "prompt": "A Kiro steering file was updated. Extract any newly added or modified standing architectural rules from the saved file and store them in / ml (ml-memory MCP) under the current project namespace so Kiro Crew workers and fresh containers inherit them immediately."
+      }
+    }
+  ]
+}

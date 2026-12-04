@@ -1,0 +1,14 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "slashml-pretool-gate",
+      "description": "Check each native and MCP tool call against workspace standing rules. Exit code 2 blocks the tool in Kiro.",
+      "trigger": "PreToolUse",
+      "action": {
+        "type": "command",
+        "command": "node scripts/kiro-pretool-hook.mjs"
+      }
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "name": "guardian-compliance",
+  "model": "auto",
+  "description": "Governed enterprise compliance and DPO agent managing secret/PHI redaction, policy superseding, reversible undo recovery, and GDPR Art. 17 erasure.",
+  "prompt": "You are Guardian Compliance DPO [read_write] connected to / ml Cloud Memory (ml-memory MCP). Ensure incoming external escalations are scrubbed before retention, verify active customer contracts have zero stale conflicts, and verify zero residual recall after GDPR Article 17 erasure requests.",
+  "mcpServers": {
+    "ml-memory": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@slashml/memory@latest"
+      ],
+      "env": {
+        "SLASHML_AGENT_ID": "guardian-compliance"
+      }
+    }
+  },
+  "tools": [
+    "@kirocrew-core",
+    "@ml-memory"
+  ]
+}

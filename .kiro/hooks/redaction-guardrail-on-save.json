@@ -1,0 +1,15 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "redaction-guardrail-on-save",
+      "description": "Audit saved app files under apps/ to verify inline redaction presets, zero hardcoded credentials, and per-agent read_only/read_write scoping.",
+      "trigger": "PostFileSave",
+      "matcher": "^apps/.*\\.(ts|js|json)$",
+      "action": {
+        "type": "agent",
+        "prompt": "Review the saved app file under apps/ to verify no live credentials are hardcoded, read_only roles declare accessMode read_only, and raw logs or escalations pass through / ml redaction before storage."
+      }
+    }
+  ]
+}
