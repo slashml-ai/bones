@@ -23,10 +23,10 @@ export default function BonesVaultPanelTab() {
   const api = useAppApi ? useAppApi() : null;
   const theme = useTheme ? useTheme() : { mode: "light" };
   const isDark = detectIsDark(theme);
-  const accentText = isDark ? "#c4b5fd" : "#4c1d95";
-  const accentBg = isDark ? "rgba(139,92,246,0.20)" : "rgba(124,58,237,0.10)";
-  const accentBorder = isDark ? "rgba(167,139,250,0.42)" : "rgba(124,58,237,0.34)";
-  const accentStroke = isDark ? "#a78bfa" : "#7c3aed";
+  const accentText = isDark ? "#5eead4" : "#0f766e";
+  const accentBg = isDark ? "rgba(20,184,166,0.16)" : "rgba(15,118,110,0.10)";
+  const accentBorder = isDark ? "rgba(45,212,191,0.40)" : "rgba(15,118,110,0.34)";
+  const accentStroke = isDark ? "#2dd4bf" : "#0f766e";
   const trackBg = isDark ? "rgba(255,255,255,0.10)" : "rgba(15,23,42,0.10)";
 
   const [namespace, setNamespace] = useState("kirocrew-guardian");
@@ -130,7 +130,7 @@ export default function BonesVaultPanelTab() {
 
   return h(
     "div",
-    { className: "p-3 h-full flex flex-col gap-2.5 overflow-hidden" },
+    { className: "p-3 h-full flex flex-col gap-2.5 overflow-hidden tabular-nums" },
     h(
       "div",
       { className: "flex items-center justify-between gap-2" },
@@ -149,7 +149,7 @@ export default function BonesVaultPanelTab() {
           title: "Refresh vault",
           "aria-label": "Refresh vault",
         },
-        h(RefreshCw, { size: 12, className: loading ? "animate-spin" : "" }),
+        h(RefreshCw, { size: 12, className: loading ? "animate-spin motion-reduce:animate-none" : "" }),
       ),
     ),
     h(

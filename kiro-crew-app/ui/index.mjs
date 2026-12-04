@@ -110,10 +110,10 @@ function getPalette(isDark) {
       dangerBg: "rgba(239, 68, 68, 0.18)",
       dangerBorder: "rgba(248, 113, 113, 0.42)",
       dangerStroke: "#f87171",
-      accentText: "#c4b5fd",
-      accentBg: "rgba(139, 92, 246, 0.20)",
-      accentBorder: "rgba(167, 139, 250, 0.42)",
-      accentStroke: "#a78bfa",
+      accentText: "#5eead4",
+      accentBg: "rgba(20, 184, 166, 0.16)",
+      accentBorder: "rgba(45, 212, 191, 0.40)",
+      accentStroke: "#2dd4bf",
       infoStroke: "#60a5fa",
       mutedStroke: "#6b7280",
       nodeBg: "rgba(255, 255, 255, 0.03)",
@@ -136,10 +136,10 @@ function getPalette(isDark) {
     dangerBg: "rgba(239, 68, 68, 0.13)",
     dangerBorder: "rgba(220, 38, 38, 0.36)",
     dangerStroke: "#dc2626",
-    accentText: "#4c1d95",
-    accentBg: "rgba(124, 58, 237, 0.12)",
-    accentBorder: "rgba(124, 58, 237, 0.34)",
-    accentStroke: "#7c3aed",
+    accentText: "#0f766e",
+    accentBg: "rgba(15, 118, 110, 0.10)",
+    accentBorder: "rgba(15, 118, 110, 0.34)",
+    accentStroke: "#0f766e",
     infoStroke: "#2563eb",
     mutedStroke: "#94a3b8",
     nodeBg: "rgba(15, 23, 42, 0.025)",
@@ -347,7 +347,7 @@ function LiveArchitectureDiagram({
 
   return h(
     "div",
-    { className: "border border-border bg-card rounded-xl p-4 shadow-sm min-h-[228px]" },
+    { className: "border border-border bg-card rounded-xl p-4 shadow-none min-h-[228px]" },
     h(
       "div",
       { className: "flex flex-wrap items-center justify-between gap-2 mb-3.5" },
@@ -574,7 +574,7 @@ function ActivityTimelineChart({
 
   return h(
     "div",
-    { className: "border border-border bg-card rounded-xl p-4 shadow-sm flex flex-col justify-between gap-3 min-h-[224px]" },
+    { className: "border border-border bg-card rounded-xl p-4 shadow-none flex flex-col justify-between gap-3 min-h-[224px]" },
     h(
       "div",
       { className: "flex flex-wrap items-start justify-between gap-2" },
@@ -638,8 +638,8 @@ function ActivityTimelineChart({
         role: "group",
         "aria-label": "Stacked bar chart of Kiro Crew audit events grouped into 16 time intervals",
       },
-      h("line", { x1: 28, y1: 16, x2: 472, y2: 16, stroke: palette.trackBg, strokeWidth: 1, "aria-hidden": "true" }),
-      h("line", { x1: 28, y1: 58, x2: 472, y2: 58, stroke: palette.trackBg, strokeWidth: 1, "aria-hidden": "true" }),
+      h("line", { x1: 28, y1: 16, x2: 472, y2: 16, stroke: palette.trackBg, strokeWidth: 1, strokeDasharray: "3 3", "aria-hidden": "true" }),
+      h("line", { x1: 28, y1: 58, x2: 472, y2: 58, stroke: palette.trackBg, strokeWidth: 1, strokeDasharray: "3 3", "aria-hidden": "true" }),
       h("line", { x1: 28, y1: 100, x2: 472, y2: 100, stroke: palette.nodeStroke, strokeWidth: 1, "aria-hidden": "true" }),
       h("text", { key: "yMax", x: 24, y: 19, textAnchor: "end", fill: palette.textMuted, fontSize: 9, "aria-hidden": "true" }, String(maxTotal)),
       h("text", { key: "yMid", x: 24, y: 61, textAnchor: "end", fill: palette.textMuted, fontSize: 9, "aria-hidden": "true" }, String(Math.round(maxTotal / 2))),
@@ -777,7 +777,7 @@ function CompositionAndDefenseCard({
 
   return h(
     "div",
-    { className: "border border-border bg-card rounded-xl p-4 shadow-sm flex flex-col justify-between gap-3 min-h-[224px]" },
+    { className: "border border-border bg-card rounded-xl p-4 shadow-none flex flex-col justify-between gap-3 min-h-[224px]" },
     h(
       "div",
       { className: "flex items-center justify-between gap-2" },
@@ -1977,7 +1977,7 @@ function ActiveGuardrailsPanel({
     "div",
     {
       "data-testid": "active-guardrails-shield",
-      className: "border border-border bg-card rounded-xl p-4 shadow-sm space-y-4",
+      className: "border border-border bg-card rounded-xl p-4 shadow-none space-y-4",
     },
     // Header + Global Rule Search
     h(
@@ -2310,7 +2310,7 @@ function FleetTelemetryCockpit({
   const runningPct = Math.min(1, running / capMax);
   const gatePct = Math.min(100, Math.max(4, Math.round((gateEff / gateCeil) * 100)));
 
-  // Latency SLO bullet chart geometry (500ms SLO target, expands cleanly if maxMs exceeds 500)
+  // Latency SLO bullet chart geometry (500 ms SLO target, expands cleanly if maxMs exceeds 500)
   const p50 = latencyStats?.p50Ms != null ? Number(latencyStats.p50Ms) : null;
   const p95 = latencyStats?.p95Ms != null ? Number(latencyStats.p95Ms) : null;
   const maxMs = latencyStats?.maxMs != null ? Number(latencyStats.maxMs) : p95;
@@ -2351,7 +2351,7 @@ function FleetTelemetryCockpit({
     // PANEL A: CONCURRENCY & LANE CAPACITY
     h(
       "div",
-      { className: "border border-border bg-card rounded-xl p-4 shadow-sm flex flex-col justify-between gap-3 min-w-0" },
+      { className: "border border-border bg-card rounded-xl p-4 shadow-none flex flex-col justify-between gap-3 min-w-0" },
       h(
         "div",
         { className: "flex items-center justify-between gap-2" },
@@ -2439,7 +2439,7 @@ function FleetTelemetryCockpit({
     // PANEL B: / ML LATENCY DISTRIBUTION & CIRCUIT SLO BULLET CHART
     h(
       "div",
-      { className: "border border-border bg-card rounded-xl p-4 shadow-sm flex flex-col justify-between gap-3 min-w-0" },
+      { className: "border border-border bg-card rounded-xl p-4 shadow-none flex flex-col justify-between gap-3 min-w-0" },
       h(
         "div",
         { className: "flex items-center justify-between gap-2" },
@@ -2450,7 +2450,7 @@ function FleetTelemetryCockpit({
         ? h(
             "div",
             { className: "space-y-2.5" },
-            // Inline SVG Bullet Chart (0 .. scaleMax with p50 marker, p95 bar, max whisker, 500ms SLO line)
+            // Inline SVG Bullet Chart (0 .. scaleMax with p50 marker, p95 bar, max whisker, 500 ms SLO line)
             h(
               "svg",
               {
@@ -2514,7 +2514,7 @@ function FleetTelemetryCockpit({
                 stroke: "#ffffff",
                 strokeWidth: 1.5,
               }),
-              // 500ms SLO threshold line
+              // 500 ms SLO threshold line
               h("line", {
                 x1: 4 + (sloX / 100) * 272,
                 y1: 8,
@@ -2549,7 +2549,7 @@ function FleetTelemetryCockpit({
     // PANEL C: SESSION & TOOL WORKLOAD BREAKDOWN
     h(
       "div",
-      { className: "border border-border bg-card rounded-xl p-4 shadow-sm flex flex-col justify-between gap-3 min-w-0" },
+      { className: "border border-border bg-card rounded-xl p-4 shadow-none flex flex-col justify-between gap-3 min-w-0" },
       h(
         "div",
         { className: "flex items-center justify-between gap-2" },
@@ -3002,7 +3002,7 @@ function LiveFleetMap({
     "div",
     {
       "data-testid": "live-fleet-map",
-      className: "border border-border bg-card rounded-xl p-4 shadow-sm space-y-3",
+      className: "border border-border bg-card rounded-xl p-4 shadow-none space-y-3",
     },
     // Header + Mode Switcher
     h(
@@ -4469,7 +4469,7 @@ function KiroObservatoryApp() {
             className:
               "px-3 py-1.5 rounded-md border border-border bg-transparent text-muted hover:text-text hover:border-border-strong text-[12px] cursor-pointer inline-flex items-center justify-center gap-1.5 min-w-[106px]",
           },
-          h(RefreshCw, { size: 13, className: loadingHost || loadingVault ? "animate-spin" : "" }),
+          h(RefreshCw, { size: 13, className: loadingHost || loadingVault ? "animate-spin motion-reduce:animate-none" : "" }),
           lastRefreshedAt ? `Sync ${lastRefreshedAt}` : "Refresh",
         ),
       ),
@@ -4636,7 +4636,7 @@ function KiroObservatoryApp() {
           h(
             "div",
             {
-              className: "border rounded-xl px-4 py-3 shadow-sm flex flex-wrap items-center justify-between gap-3",
+              className: "border rounded-xl px-4 py-3 shadow-none flex flex-wrap items-center justify-between gap-3",
               style: { borderColor: palette.accentBorder, background: palette.nodeBg },
             },
             h(
@@ -4727,7 +4727,7 @@ function KiroObservatoryApp() {
             "div",
             {
               id: "hardening-queue",
-              className: "border rounded-xl p-4 shadow-sm space-y-3 min-h-[118px]",
+              className: "border rounded-xl p-4 shadow-none space-y-3 min-h-[118px]",
               style:
                 openFailures.length > 0
                   ? { borderColor: palette.warnBorder, background: palette.nodeBg }
@@ -5054,7 +5054,7 @@ function KiroObservatoryApp() {
           // 4. 3-Mode Black-Box Flight Recorder (Swimlane Timeline | Grouped Patterns | Raw Chain)
           h(
             "div",
-            { className: "border border-border bg-card rounded-xl p-4 shadow-sm space-y-3" },
+            { className: "border border-border bg-card rounded-xl p-4 shadow-none space-y-3" },
             h(
               "div",
               { className: "flex flex-wrap items-center justify-between gap-2" },
@@ -5298,7 +5298,7 @@ function KiroObservatoryApp() {
             { className: "grid gap-4 md:grid-cols-2" },
             h(
               "div",
-              { className: "border border-border bg-card rounded-xl p-4 shadow-sm space-y-3" },
+              { className: "border border-border bg-card rounded-xl p-4 shadow-none space-y-3" },
               h(
                 "div",
                 { className: "flex items-center justify-between gap-2" },
@@ -5317,7 +5317,7 @@ function KiroObservatoryApp() {
 
             h(
               "div",
-              { className: "border rounded-xl p-4 shadow-sm space-y-3", style: { borderColor: palette.accentBorder, background: palette.nodeBg } },
+              { className: "border rounded-xl p-4 shadow-none space-y-3", style: { borderColor: palette.accentBorder, background: palette.nodeBg } },
               h(
                 "div",
                 { className: "flex items-center justify-between gap-2" },
@@ -5345,7 +5345,7 @@ function KiroObservatoryApp() {
             { className: "grid gap-4 md:grid-cols-2" },
             h(
               "form",
-              { onSubmit: handleSearch, className: "border border-border bg-card rounded-xl p-4 shadow-sm flex flex-col justify-between gap-2.5" },
+              { onSubmit: handleSearch, className: "border border-border bg-card rounded-xl p-4 shadow-none flex flex-col justify-between gap-2.5" },
               h(
                 "div",
                 { className: "text-[13px] font-semibold text-text-strong flex items-center justify-between" },
@@ -5391,7 +5391,7 @@ function KiroObservatoryApp() {
 
             h(
               "form",
-              { onSubmit: handleAddRule, className: "border border-border bg-card rounded-xl p-4 shadow-sm space-y-2.5" },
+              { onSubmit: handleAddRule, className: "border border-border bg-card rounded-xl p-4 shadow-none space-y-2.5" },
               h(
                 "div",
                 { className: "text-[13px] font-semibold text-text-strong flex items-center justify-between gap-2" },
@@ -5556,7 +5556,7 @@ function KiroObservatoryApp() {
           // Active Cloud Vault Records with Kind Filters, Select All, Bulk Forget & Smart Empty State
           h(
             "div",
-            { className: "border border-border bg-card rounded-xl p-4 shadow-sm space-y-3" },
+            { className: "border border-border bg-card rounded-xl p-4 shadow-none space-y-3" },
             h(
               "div",
               { className: "flex flex-wrap items-center justify-between gap-2" },
@@ -5771,7 +5771,7 @@ function KiroObservatoryApp() {
             { className: "grid gap-4 lg:grid-cols-2" },
             h(
               "div",
-              { className: "border border-border bg-card rounded-xl p-4 shadow-sm space-y-2.5" },
+              { className: "border border-border bg-card rounded-xl p-4 shadow-none space-y-2.5" },
               h(
                 "div",
                 { className: "flex items-center justify-between" },
@@ -5801,7 +5801,7 @@ function KiroObservatoryApp() {
 
             h(
               "div",
-              { className: "border border-border bg-card rounded-xl p-4 shadow-sm space-y-2.5" },
+              { className: "border border-border bg-card rounded-xl p-4 shadow-none space-y-2.5" },
               h(
                 "div",
                 { className: "flex items-center justify-between" },
@@ -5874,7 +5874,7 @@ function KiroObservatoryApp() {
             // Left Card: Real-Event PreToolUse Gate Evaluator
             h(
               "form",
-              { onSubmit: handleIntervene, className: "border border-border bg-card rounded-xl p-4 shadow-sm space-y-3" },
+              { onSubmit: handleIntervene, className: "border border-border bg-card rounded-xl p-4 shadow-none space-y-3" },
               h(
                 "div",
                 { className: "flex items-center justify-between gap-2" },
@@ -5977,7 +5977,7 @@ function KiroObservatoryApp() {
             // Right Card: Governance Policy, Fail-Mode Circuit Breaker & Alert Routing
             h(
               "form",
-              { onSubmit: handleSavePolicy, className: "border border-border bg-card rounded-xl p-4 shadow-sm space-y-3" },
+              { onSubmit: handleSavePolicy, className: "border border-border bg-card rounded-xl p-4 shadow-none space-y-3" },
               h(
                 "div",
                 { className: "flex items-center justify-between gap-2" },
@@ -6109,7 +6109,7 @@ function KiroObservatoryApp() {
           // Collapsible Diagnostics & Synthetic Self-Test Drawer (tucked cleanly away from daily operator workflows)
           h(
             "div",
-            { className: "border border-border bg-card rounded-xl p-4 shadow-sm space-y-3" },
+            { className: "border border-border bg-card rounded-xl p-4 shadow-none space-y-3" },
             h(
               "button",
               {
@@ -6253,7 +6253,7 @@ function KiroObservatoryApp() {
               { className: "grid gap-4 md:grid-cols-2" },
               h(
                 "div",
-                { className: "border border-border bg-card rounded-xl p-4 shadow-sm flex flex-col justify-between gap-3" },
+                { className: "border border-border bg-card rounded-xl p-4 shadow-none flex flex-col justify-between gap-3" },
                 h(
                   "div",
                   { className: "space-y-2" },
@@ -6290,7 +6290,7 @@ function KiroObservatoryApp() {
               ),
               h(
                 "div",
-                { className: "border border-border bg-card rounded-xl p-4 shadow-sm flex flex-col justify-between gap-3" },
+                { className: "border border-border bg-card rounded-xl p-4 shadow-none flex flex-col justify-between gap-3" },
                 h(
                   "div",
                   { className: "space-y-2" },
@@ -6333,7 +6333,7 @@ function KiroObservatoryApp() {
               // Col 1: Runtime Agent Workspaces
               h(
                 "div",
-                { className: "border border-border bg-card rounded-xl p-4 shadow-sm flex flex-col justify-between gap-3 min-w-0" },
+                { className: "border border-border bg-card rounded-xl p-4 shadow-none flex flex-col justify-between gap-3 min-w-0" },
                 h(
                   "div",
                   { className: "space-y-2.5" },
@@ -6390,7 +6390,7 @@ function KiroObservatoryApp() {
               // Col 2: Active Sessions (with relative volume bars + explicit click-to-filter hint)
               h(
                 "div",
-                { className: "border border-border bg-card rounded-xl p-4 shadow-sm flex flex-col justify-between gap-3 min-w-0" },
+                { className: "border border-border bg-card rounded-xl p-4 shadow-none flex flex-col justify-between gap-3 min-w-0" },
                 h(
                   "div",
                   { className: "space-y-2.5" },
@@ -6444,7 +6444,7 @@ function KiroObservatoryApp() {
               // Col 3: Scheduled Audits & Hooks (non-truncated cron name, live countdown, failure budget, prompt preview)
               h(
                 "div",
-                { className: "border border-border bg-card rounded-xl p-4 shadow-sm flex flex-col justify-between gap-3 min-w-0" },
+                { className: "border border-border bg-card rounded-xl p-4 shadow-none flex flex-col justify-between gap-3 min-w-0" },
                 h(
                   "div",
                   { className: "space-y-2.5" },
@@ -6530,7 +6530,7 @@ function KiroObservatoryApp() {
               { className: "grid gap-4 lg:grid-cols-2" },
               h(
                 "form",
-                { onSubmit: handleSaveConfig, className: "border border-border bg-card rounded-xl p-5 shadow-sm flex flex-col justify-between gap-3.5" },
+                { onSubmit: handleSaveConfig, className: "border border-border bg-card rounded-xl p-5 shadow-none flex flex-col justify-between gap-3.5" },
                 h(
                   "div",
                   { className: "space-y-3" },
@@ -6610,7 +6610,7 @@ function KiroObservatoryApp() {
                       onClick: handleTestConnection,
                       className: "px-3 py-1.5 rounded-md border border-border bg-bg-elevated text-text hover:border-accent text-[12px] cursor-pointer inline-flex items-center gap-1.5",
                     },
-                    h(RefreshCw, { size: 12, className: testingConn ? "animate-spin" : "" }),
+                    h(RefreshCw, { size: 12, className: testingConn ? "animate-spin motion-reduce:animate-none" : "" }),
                     testingConn ? "Saving & Testing..." : "Save & Test Connection",
                   ),
                 ),
@@ -6618,7 +6618,7 @@ function KiroObservatoryApp() {
 
               h(
                 "div",
-                { className: "border border-border bg-card rounded-xl p-5 shadow-sm flex flex-col justify-between gap-3" },
+                { className: "border border-border bg-card rounded-xl p-5 shadow-none flex flex-col justify-between gap-3" },
                 h(
                   "div",
                   { className: "space-y-3" },

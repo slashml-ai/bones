@@ -99,13 +99,17 @@ export function renderBonesWorkspaceHtml(
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>${escapeHtml(manifest.name)} | Bones + / ml</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
   <style>
     :root {
+      --font-display: "Bricolage Grotesque", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
       --radius-sm: 6px;
-      --radius-md: 10px;
-      --radius-lg: 12px;
+      --radius-md: 8px;
+      --radius-lg: 10px;
     }
 
     html[data-theme="dark"] {
@@ -116,8 +120,8 @@ export function renderBonesWorkspaceHtml(
       --border: #232833;
       --border-strong: #343b49;
       --ink: #eef0f3;
-      --ink-2: #9ba3b2;
-      --ink-3: #687182;
+      --ink-2: #a5adbd;
+      --ink-3: #8b95a7;
       --cta-bg: #f1f5f9;
       --cta-ink: #0c0e11;
       --cta-hover: #ffffff;
@@ -130,7 +134,7 @@ export function renderBonesWorkspaceHtml(
       --err: #ef4444;
       --err-soft: rgba(239, 68, 68, 0.11);
       --err-border: rgba(239, 68, 68, 0.32);
-      --shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+      --shadow: none;
       --popover-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
     }
 
@@ -142,11 +146,11 @@ export function renderBonesWorkspaceHtml(
       --border: #e3e0d6;
       --border-strong: #cbc6b8;
       --ink: #16181d;
-      --ink-2: #555c68;
-      --ink-3: #808794;
-      --cta-bg: #16181d;
+      --ink-2: #47505e;
+      --ink-3: #525a66;
+      --cta-bg: #0f766e;
       --cta-ink: #ffffff;
-      --cta-hover: #272b34;
+      --cta-hover: #115e59;
       --ok: #0f766e;
       --ok-soft: rgba(15, 118, 110, 0.08);
       --ok-border: rgba(15, 118, 110, 0.28);
@@ -156,11 +160,23 @@ export function renderBonesWorkspaceHtml(
       --err: #b91c1c;
       --err-soft: rgba(185, 28, 28, 0.08);
       --err-border: rgba(185, 28, 28, 0.28);
-      --shadow: 0 1px 2px rgba(22, 24, 29, 0.04);
+      --shadow: none;
       --popover-shadow: 0 12px 30px rgba(22, 24, 29, 0.12);
     }
 
     * { box-sizing: border-box; }
+    button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, summary:focus-visible {
+      outline: 2px solid var(--ok);
+      outline-offset: 2px;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
     html, body { min-height: 100%; }
     body {
       margin: 0;
@@ -170,6 +186,7 @@ export function renderBonesWorkspaceHtml(
       -webkit-font-smoothing: antialiased;
       font-size: 13.5px;
       line-height: 1.48;
+      font-variant-numeric: tabular-nums;
     }
 
     /* Top Header */
@@ -198,7 +215,7 @@ export function renderBonesWorkspaceHtml(
       color: var(--ink);
       flex-shrink: 0;
     }
-    .app-title { font-size: 14.5px; font-weight: 600; letter-spacing: -0.015em; white-space: nowrap; }
+    .app-title { font-family: var(--font-display); font-size: 15px; font-weight: 700; letter-spacing: -0.02em; white-space: nowrap; }
     .desk-tag {
       font-size: 11.5px;
       color: var(--ink-2);
@@ -319,11 +336,13 @@ export function renderBonesWorkspaceHtml(
     }
     .brief-card h1 {
       margin: 0;
-      font-size: 19.5px;
-      font-weight: 650;
+      font-family: var(--font-display);
+      font-size: 20px;
+      font-weight: 600;
       letter-spacing: -0.02em;
-      line-height: 1.28;
+      line-height: 1.26;
       color: var(--ink);
+      max-width: 65ch;
     }
     .pillar-grid {
       display: grid;
@@ -1257,15 +1276,43 @@ export function renderBonesWorkspaceHtml(
     // Settings popover
     const settingsBtn = document.getElementById("settingsBtn");
     const settingsPopover = document.getElementById("settingsPopover");
+    settingsBtn.setAttribute("aria-expanded", "false");
+    const closeSettings = () => {
+      settingsPopover.classList.remove("open");
+      settingsBtn.setAttribute("aria-expanded", "false");
+    };
     settingsBtn.addEventListener("click", (e) => {
       e.stopPropagation();
-      settingsPopover.classList.toggle("open");
+      const open = settingsPopover.classList.toggle("open");
+      settingsBtn.setAttribute("aria-expanded", String(open));
     });
     document.addEventListener("click", (e) => {
       if (!settingsPopover.contains(e.target) && e.target !== settingsBtn) {
-        settingsPopover.classList.remove("open");
+        closeSettings();
       }
     });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && settingsPopover.classList.contains("open")) {
+        closeSettings();
+        settingsBtn.focus();
+      }
+    });
+
+    function mk(tag, cls, ...children) {
+      const node = document.createElement(tag);
+      if (cls) node.className = cls;
+      for (const ch of children) {
+        if (ch == null || ch === false) continue;
+        if (typeof ch === "string" || typeof ch === "number") node.appendChild(document.createTextNode(String(ch)));
+        else node.appendChild(ch);
+      }
+      return node;
+    }
+
+    function setIdle(el, msg) {
+      if (!el) return;
+      el.replaceChildren(mk("span", "idle-muted", msg));
+    }
 
     // Proof drawer
     const proofDrawer = document.getElementById("proofDrawer");
@@ -1301,7 +1348,7 @@ export function renderBonesWorkspaceHtml(
             const res = await fetch(API_BASE + "/api/repo/files");
             const data = await res.json();
             const tree = document.getElementById("repoTree");
-            tree.innerHTML = "";
+            tree.replaceChildren();
             for (const f of data.files || []) {
               const btn = document.createElement("button");
               btn.type = "button";
@@ -1332,27 +1379,29 @@ export function renderBonesWorkspaceHtml(
         return;
       }
       root.classList.remove("hidden");
-      root.innerHTML = MISSION_STAGES.map((st) => {
-        const cur = state.stageStates[st.num] || "idle";
-        const stateText = cur === "active" ? "RUNNING" : cur === "done" ? "DONE" : "READY";
-        return (
-          '<div class="stage-pill ' + cur + '">' +
-            '<div class="stage-pill-top"><span>' + esc(st.title) + '</span><span class="stage-pill-state">' + stateText + "</span></div>" +
-            '<div class="stage-pill-role">' + esc(st.role) + "</div>" +
-          "</div>"
-        );
-      }).join("");
+      root.replaceChildren(
+        ...MISSION_STAGES.map((st) => {
+          const cur = state.stageStates[st.num] || "idle";
+          const stateText = cur === "active" ? "RUNNING" : cur === "done" ? "DONE" : "READY";
+          return mk(
+            "div",
+            "stage-pill " + cur,
+            mk("div", "stage-pill-top", mk("span", "", st.title), mk("span", "stage-pill-state", stateText)),
+            mk("div", "stage-pill-role", st.role),
+          );
+        }),
+      );
     }
 
     function renderStarterChips() {
       const root = document.getElementById("starterChips");
       if (state.activeScenario !== "interactive_sandbox") {
         root.classList.remove("visible");
-        root.innerHTML = "";
+        root.replaceChildren();
         return;
       }
       root.classList.add("visible");
-      root.innerHTML = '<span class="starter-label">Try a task:</span>';
+      root.replaceChildren(mk("span", "starter-label", "Try a task:"));
       for (const chip of STARTER_CHIPS) {
         const b = document.createElement("button");
         b.type = "button";
@@ -1370,21 +1419,23 @@ export function renderBonesWorkspaceHtml(
       if (!ACCOUNT_CARDS.length) return;
       const root = document.getElementById("accountStrip");
       if (!root) return;
-      root.innerHTML = ACCOUNT_CARDS.map((card) => {
-        const curKey = state.accountStates[card.key] || card.defaultState;
-        const view = (card.states && (card.states[curKey] || card.states[card.defaultState])) || { badge: curKey, body: "" };
-        return (
-          '<div class="acct-card ' + esc(view.cardClass || "") + '">' +
-            '<div class="acct-head"><span class="acct-name">' + esc(card.name) + '</span><span class="acct-tier ' + (view.tierOk ? "ok" : "") + '">' + esc(view.badge) + "</span></div>" +
-            '<div class="acct-meta">' + esc(view.body) + "</div>" +
-          "</div>"
-        );
-      }).join("");
+      root.replaceChildren(
+        ...ACCOUNT_CARDS.map((card) => {
+          const curKey = state.accountStates[card.key] || card.defaultState;
+          const view = (card.states && (card.states[curKey] || card.states[card.defaultState])) || { badge: curKey, body: "" };
+          return mk(
+            "div",
+            ("acct-card " + (view.cardClass || "")).trim(),
+            mk("div", "acct-head", mk("span", "acct-name", card.name), mk("span", "acct-tier" + (view.tierOk ? " ok" : ""), view.badge)),
+            mk("div", "acct-meta", view.body),
+          );
+        }),
+      );
     }
 
     function renderScenarioTabs() {
       const root = document.getElementById("scenarioTabs");
-      root.innerHTML = "";
+      root.replaceChildren();
       for (const s of SCENARIOS) {
         const btn = document.createElement("button");
         btn.type = "button";
@@ -1410,17 +1461,22 @@ export function renderBonesWorkspaceHtml(
 
     function appendTrace(side, trace) {
       const el = document.getElementById(side === "baseline" ? "leftTraces" : "rightTraces");
-      if (el.querySelector(".idle-muted")) el.innerHTML = "";
-      const div = document.createElement("div");
-      div.className = "trace-item " + (trace.status || "ok");
+      if (el.querySelector(".idle-muted")) el.replaceChildren();
       const badgeText =
         trace.stageNum && trace.agentLabel
           ? "S" + trace.stageNum + " | " + trace.agentLabel
           : trace.agentLabel || "";
-      const badgeHtml = badgeText ? '<span class="trace-badge">' + esc(badgeText) + "</span>" : "";
-      div.innerHTML =
-        '<div class="trace-top"><span class="trace-left">' + badgeHtml + "<strong>" + esc(trace.tool) + "</strong></span><span>" + esc(trace.latencyMs) + " ms</span></div>" +
-        '<div class="trace-res">' + esc(trace.resultPreview) + "</div>";
+      const div = mk(
+        "div",
+        "trace-item " + (trace.status || "ok"),
+        mk(
+          "div",
+          "trace-top",
+          mk("span", "trace-left", badgeText ? mk("span", "trace-badge", badgeText) : null, mk("strong", "", trace.tool)),
+          mk("span", "", String(trace.latencyMs) + " ms"),
+        ),
+        mk("div", "trace-res", trace.resultPreview),
+      );
       el.appendChild(div);
       el.scrollTop = el.scrollHeight;
     }
@@ -1431,69 +1487,72 @@ export function renderBonesWorkspaceHtml(
       if (!el) return;
       const reports = state.sandboxReports[side] || [];
       if (!reports.length) {
-        el.innerHTML = '<span class="idle-muted">No sandbox test suites executed yet.</span>';
+        setIdle(el, "No sandbox test suites executed yet.");
         return;
       }
       const suiteTitles = UI.sandboxSuiteTitles || {};
-      el.innerHTML = reports
-        .map((rep) => {
+      el.replaceChildren(
+        ...reports.map((rep) => {
           const allPass = rep.compiled && rep.passed === rep.total;
           const suiteTitle = suiteTitles[rep.suite] || ("Sandbox Suite: " + rep.suite);
-          const casesHtml = (rep.cases || [])
-            .map(
-              (c) =>
-                '<div class="sb-case ' + (c.pass ? "pass" : "fail") + '">' +
-                  '<div class="sb-case-top"><span>' + esc(c.name) + "</span><span>" + (c.pass ? "PASS" : "FAIL") + " (" + esc(c.durationMs) + " ms)</span></div>" +
-                  '<div class="sb-case-detail">' + esc(c.detail) + "</div>" +
-                "</div>",
-            )
-            .join("");
-          const diffsHtml = (rep.diffs || [])
-            .map(
-              (d) =>
-                '<details class="sb-diff-details">' +
-                  "<summary>Diff: " + esc(d.path) + " (+" + esc(d.addedLines) + " / -" + esc(d.removedLines) + " lines)</summary>" +
-                  '<pre class="sb-diff-pre">' + esc(d.diff) + "</pre>" +
-                "</details>",
-            )
-            .join("");
-          return (
-            '<div class="sandbox-suite">' +
-              '<div class="sb-head">' +
-                "<strong>" + esc(suiteTitle) + "</strong>" +
-                '<span class="sb-badge ' + (allPass ? "pass" : "fail") + '">' +
-                  (rep.compiled ? rep.passed + "/" + rep.total + " PASSED" : "COMPILE ERR") +
-                "</span>" +
-              "</div>" +
-              '<div class="sb-cases">' + casesHtml + "</div>" +
-              diffsHtml +
-            "</div>"
+          const casesNode = mk(
+            "div",
+            "sb-cases",
+            ...(rep.cases || []).map((c) =>
+              mk(
+                "div",
+                "sb-case " + (c.pass ? "pass" : "fail"),
+                mk("div", "sb-case-top", mk("span", "", c.name), mk("span", "", (c.pass ? "PASS" : "FAIL") + " (" + c.durationMs + " ms)")),
+                mk("div", "sb-case-detail", c.detail),
+              ),
+            ),
           );
-        })
-        .join("");
+          const diffNodes = (rep.diffs || []).map((d) =>
+            mk(
+              "details",
+              "sb-diff-details",
+              mk("summary", "", "Diff: " + d.path + " (+" + d.addedLines + " / -" + d.removedLines + " lines)"),
+              mk("pre", "sb-diff-pre", d.diff),
+            ),
+          );
+          return mk(
+            "div",
+            "sandbox-suite",
+            mk(
+              "div",
+              "sb-head",
+              mk("strong", "", suiteTitle),
+              mk("span", "sb-badge " + (allPass ? "pass" : "fail"), rep.compiled ? rep.passed + "/" + rep.total + " PASSED" : "COMPILE ERR"),
+            ),
+            casesNode,
+            ...diffNodes,
+          );
+        }),
+      );
     }
 
     function renderChecks(side, checks) {
       const el = document.getElementById(side === "baseline" ? "leftChecks" : "rightChecks");
       if (!checks || !checks.length) {
-        el.innerHTML = '<span class="idle-muted">No automated checks defined for this run.</span>';
+        setIdle(el, "No automated checks defined for this run.");
         return;
       }
-      el.innerHTML = checks
-        .map(
-          (c) =>
-            '<div class="check-row ' + (c.pass ? "pass" : "fail") + '">' +
-              '<div class="check-head"><span>' + esc(c.label) + "</span><span>" + (c.pass ? "PASS" : "FAIL") + "</span></div>" +
-              '<div class="check-detail">' + esc(c.detail) + "</div>" +
-            "</div>",
-        )
-        .join("");
+      el.replaceChildren(
+        ...checks.map((c) =>
+          mk(
+            "div",
+            "check-row " + (c.pass ? "pass" : "fail"),
+            mk("div", "check-head", mk("span", "", c.label), mk("span", "", c.pass ? "PASS" : "FAIL")),
+            mk("div", "check-detail", c.detail),
+          ),
+        ),
+      );
     }
 
     function renderOutput(side, run) {
       const el = document.getElementById(side === "baseline" ? "leftOutput" : "rightOutput");
       if (run.error) {
-        el.innerHTML = '<div class="check-row fail"><div class="check-head">Error</div><div class="check-detail">' + esc(run.error) + "</div></div>";
+        el.replaceChildren(mk("div", "check-row fail", mk("div", "check-head", "Error"), mk("div", "check-detail", run.error)));
         return;
       }
       const text = run.finalOutput || "";
@@ -1502,13 +1561,13 @@ export function renderBonesWorkspaceHtml(
       const m = text.match(fenceRegex);
       if (m) {
         const prose = text.replace(fenceRegex, "").trim();
-        el.innerHTML =
-          (prose ? '<div style="margin-bottom:8px;">' + esc(prose) + "</div>" : "") +
-          '<pre class="code-out">' + esc(m[1].trim()) + "</pre>";
+        const proseEl = prose ? mk("div", "", prose) : null;
+        if (proseEl) proseEl.style.marginBottom = "8px";
+        el.replaceChildren(...(proseEl ? [proseEl] : []), mk("pre", "code-out", m[1].trim()));
       } else if (run.codePatch) {
-        el.innerHTML =
-          '<div style="margin-bottom:8px;">' + esc(text) + "</div>" +
-          '<pre class="code-out">' + esc(run.codePatch) + "</pre>";
+        const textEl = mk("div", "", text);
+        textEl.style.marginBottom = "8px";
+        el.replaceChildren(textEl, mk("pre", "code-out", run.codePatch));
       } else {
         el.textContent = text;
       }
@@ -1516,17 +1575,17 @@ export function renderBonesWorkspaceHtml(
 
     function renderTelemetry(t) {
       const evRoot = document.getElementById("events");
-      evRoot.innerHTML = "";
-      for (const e of t.events || []) {
-        const div = document.createElement("div");
-        div.className = "evt" + (e.ok ? "" : " err");
-        div.innerHTML =
-          "<div><strong>" + esc(e.operation) + "</strong> (" + esc(e.latencyMs) + " ms) " +
-          (e.ok ? "OK" : "HTTP " + esc(e.statusCode || "ERR")) + "</div>" +
-          '<div class="evt-meta">agent=' + esc(e.roleId) + " [" + esc(e.accessMode) + "] | ns=" + esc(e.namespace) + "</div>" +
-          '<div class="evt-meta">' + esc(e.detail) + "</div>";
-        evRoot.appendChild(div);
-      }
+      evRoot.replaceChildren(
+        ...(t.events || []).map((e) =>
+          mk(
+            "div",
+            "evt" + (e.ok ? "" : " err"),
+            mk("div", "", mk("strong", "", e.operation), " (" + e.latencyMs + " ms) " + (e.ok ? "OK" : "HTTP " + (e.statusCode || "ERR"))),
+            mk("div", "evt-meta", "agent=" + e.roleId + " [" + e.accessMode + "] | ns=" + e.namespace),
+            mk("div", "evt-meta", e.detail),
+          ),
+        ),
+      );
     }
 
     function renderFinalSummary(done) {
@@ -1547,13 +1606,20 @@ export function renderBonesWorkspaceHtml(
             ? Math.abs(tokDelta) + "% more tokens on / ml (extra guardrail & test context)"
             : "equal tokens";
 
-      document.getElementById("summaryVerdict").innerHTML =
-        "<div><strong>End-to-End Verification Score:</strong> Baseline " + bPass + "/" + bTot + " vs. <strong>/ ml " + mPass + "/" + mTot + "</strong></div>" +
-        '<div style="font-family:var(--font-mono);font-size:12px;color:var(--ink-2);">' +
-          "Tools: " + b.toolCalls + " vs " + m.toolCalls +
+      const metaLine = mk(
+        "div",
+        "",
+        "Tools: " + b.toolCalls + " vs " + m.toolCalls +
           " | Tokens: " + b.totalTokens + " vs " + m.totalTokens + " (" + tokNote + ")" +
-          " | Wall: " + (b.wallMs / 1000).toFixed(1) + "s vs " + (m.wallMs / 1000).toFixed(1) + "s" +
-        "</div>";
+          " | Wall: " + (b.wallMs / 1000).toFixed(1) + "s vs " + (m.wallMs / 1000).toFixed(1) + "s",
+      );
+      metaLine.style.fontFamily = "var(--font-mono)";
+      metaLine.style.fontSize = "12px";
+      metaLine.style.color = "var(--ink-2)";
+      document.getElementById("summaryVerdict").replaceChildren(
+        mk("div", "", mk("strong", "", "End-to-End Verification Score:"), " Baseline " + bPass + "/" + bTot + " vs. ", mk("strong", "", "/ ml " + mPass + "/" + mTot)),
+        metaLine,
+      );
     }
 
     async function runLiveRace() {
@@ -1586,17 +1652,15 @@ export function renderBonesWorkspaceHtml(
       btn.disabled = true;
       btn.textContent = "Crew Running Live...";
 
-      document.getElementById("leftTraces").innerHTML = '<span class="idle-muted">Starting baseline crew...</span>';
-      document.getElementById("rightTraces").innerHTML = '<span class="idle-muted">Starting / ml crew...</span>';
-      document.getElementById("leftChecks").innerHTML = '<span class="idle-muted">Waiting for end-to-end verification...</span>';
-      document.getElementById("rightChecks").innerHTML = '<span class="idle-muted">Waiting for end-to-end verification...</span>';
-      document.getElementById("leftOutput").innerHTML = '<span class="idle-muted">Running live stages...</span>';
-      document.getElementById("rightOutput").innerHTML = '<span class="idle-muted">Running live stages...</span>';
+      setIdle(document.getElementById("leftTraces"), "Starting baseline crew...");
+      setIdle(document.getElementById("rightTraces"), "Starting / ml crew...");
+      setIdle(document.getElementById("leftChecks"), "Waiting for end-to-end verification...");
+      setIdle(document.getElementById("rightChecks"), "Waiting for end-to-end verification...");
+      setIdle(document.getElementById("leftOutput"), "Running live stages...");
+      setIdle(document.getElementById("rightOutput"), "Running live stages...");
       if (UI.hasSandboxCi) {
-        const ls = document.getElementById("leftSandbox");
-        const rs = document.getElementById("rightSandbox");
-        if (ls) ls.innerHTML = '<span class="idle-muted">Waiting for sandbox CI execution...</span>';
-        if (rs) rs.innerHTML = '<span class="idle-muted">Waiting for sandbox CI execution...</span>';
+        setIdle(document.getElementById("leftSandbox"), "Waiting for sandbox CI execution...");
+        setIdle(document.getElementById("rightSandbox"), "Waiting for sandbox CI execution...");
       }
       document.getElementById("leftTools").textContent = "0";
       document.getElementById("rightTools").textContent = "0";
@@ -1710,10 +1774,16 @@ export function renderBonesWorkspaceHtml(
               if (UI.hasRedactionProof && payload.extraProof?.rawPayload && payload.extraProof?.redactedPayload) {
                 const rc = document.getElementById("redactionProof");
                 if (rc) {
-                  document.getElementById("rawPayloadBox").innerHTML =
-                    "<strong>Local SQLite (RAW SECRET LEAK):</strong><br/>" + esc(payload.extraProof.rawPayload);
-                  document.getElementById("redactedPayloadBox").innerHTML =
-                    "<strong>/ ml Cloud (" + esc(payload.extraProof.redactedCount) + " spans scrubbed inline):</strong><br/>" + esc(payload.extraProof.redactedPayload);
+                  document.getElementById("rawPayloadBox").replaceChildren(
+                    mk("strong", "", "Local SQLite (RAW SECRET LEAK):"),
+                    document.createElement("br"),
+                    document.createTextNode(String(payload.extraProof.rawPayload)),
+                  );
+                  document.getElementById("redactedPayloadBox").replaceChildren(
+                    mk("strong", "", "/ ml Cloud (" + payload.extraProof.redactedCount + " spans scrubbed inline):"),
+                    document.createElement("br"),
+                    document.createTextNode(String(payload.extraProof.redactedPayload)),
+                  );
                   rc.classList.add("open");
                 }
               }
