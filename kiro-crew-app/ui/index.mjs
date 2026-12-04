@@ -338,42 +338,33 @@ function LiveArchitectureDiagram({
 
   return h(
     "div",
-    { className: "border border-border bg-card rounded-xl p-4 shadow-none min-h-[228px]" },
+    { className: "border border-border bg-card rounded-lg overflow-hidden" },
     h(
       "div",
-      { className: "flex flex-wrap items-center justify-between gap-2 mb-3.5" },
+      { className: "flex flex-wrap items-center justify-between gap-2 px-4 py-2.5 border-b border-border" },
       h(
         "div",
-        null,
-        h("h2", { className: "text-[14px] font-semibold text-text-strong m-0 flex items-center gap-1.5" }, h(WorkflowIcon, { size: 15, className: "text-accent shrink-0" }), "Live Agent & Memory Governance Flow"),
-        h("div", { className: "text-[12px] text-muted" }, "Click any stage to inspect runtime capacity, circuit-breaker policy, or governed memory."),
+        { className: "flex items-baseline gap-2.5 min-w-0" },
+        h("h2", { className: "text-[13px] font-semibold text-text-strong m-0" }, "Governance Pipeline"),
+        h("span", { className: "text-[11.5px] text-muted truncate" }, "Select any stage to inspect runtime, policy, or memory"),
       ),
       h(
         "div",
         { className: "flex items-center gap-3 text-[11px] text-muted" },
-        h("span", { className: "inline-flex items-center gap-1.5" }, h("span", { className: "w-2 h-2 rounded-full", style: { background: palette.okStroke } }), "Verified"),
-        h("span", { className: "inline-flex items-center gap-1.5" }, h("span", { className: "w-2 h-2 rounded-full", style: { background: palette.accentStroke } }), "/ ml Control Bus"),
-        h("span", { className: "inline-flex items-center gap-1.5" }, h("span", { className: "w-2 h-2 rounded-full", style: { background: palette.mutedStroke } }), "Local Runtime Store"),
+        h("span", { className: "inline-flex items-center gap-1.5" }, h("span", { className: "w-1.5 h-1.5 rounded-full", style: { background: palette.okStroke } }), "Verified"),
+        h("span", { className: "inline-flex items-center gap-1.5" }, h("span", { className: "w-1.5 h-1.5 rounded-full", style: { background: palette.accentStroke } }), "/ ml Cloud"),
       ),
     ),
 
-    // Responsive 3-Stage Pipeline (inline CSS Grid avoids precompiled Tailwind class gaps)
+    // Unified 3-column architectural hairline strip (zero nested rounded cards)
     h(
       "div",
       {
         style: isWide
-          ? {
-              display: "grid",
-              gridTemplateColumns: "minmax(0, 1fr) 34px minmax(0, 1fr) 44px minmax(0, 1fr)",
-              alignItems: "stretch",
-            }
-          : {
-              display: "flex",
-              flexDirection: "column",
-              gap: "12px",
-            },
+          ? { display: "grid", gridTemplateColumns: "minmax(0, 1fr) minmax(0, 1.15fr) minmax(0, 1fr)" }
+          : { display: "flex", flexDirection: "column" },
         role: "group",
-        "aria-label": "Interactive three-stage governance flow diagram from Kiro Crew Runtime through Security Boundary to Local Store and / ml Cloud Memory",
+        "aria-label": "Interactive three-stage governance pipeline from Kiro Crew Runtime through Audit & PreToolUse Gate to Local Store and / ml Cloud Memory",
       },
 
       // STAGE 1: KIRO CREW RUNTIME
@@ -382,8 +373,9 @@ function LiveArchitectureDiagram({
         {
           type: "button",
           onClick: () => onSelectTab("fleet"),
-          style: { background: palette.nodeBg, borderColor: palette.nodeStroke },
-          className: "w-full h-full min-w-0 text-left rounded-xl p-3.5 border hover:border-accent transition-colors flex flex-col justify-between gap-3 cursor-pointer",
+          className: `w-full h-full min-w-0 text-left px-4 py-3.5 bg-transparent hover:bg-bg-elevated/50 transition-colors flex flex-col justify-between gap-3 cursor-pointer border-0 ${
+            isWide ? "border-r border-border" : "border-b border-border"
+          }`,
         },
         h(
           "div",
@@ -391,9 +383,9 @@ function LiveArchitectureDiagram({
           h(
             "div",
             { className: "min-w-0 flex-1 space-y-1" },
-            h("div", { className: "text-[10px] font-bold tracking-wider uppercase text-muted inline-flex items-center gap-1" }, h(CpuIcon, { size: 11, className: "shrink-0" }), "1 · KIRO CREW RUNTIME"),
-            h("div", { className: "text-[15px] font-bold text-text-strong leading-tight" }, `${agentsCount} Agents · ${sessionsCount} Sessions`),
-            h("div", { className: "text-[11px] text-muted" }, runningSlots > 0 ? `${runningSlots} active lane(s) executing` : `Idle · ${maxSlots} parallel lanes ready`),
+            h("div", { className: "text-[10px] font-mono font-semibold tracking-wider uppercase text-muted" }, "01 · RUNTIME"),
+            h("div", { className: "text-[14px] font-semibold text-text-strong leading-tight" }, `${agentsCount} Agents · ${sessionsCount} Sessions`),
+            h("div", { className: "text-[11.5px] text-muted" }, runningSlots > 0 ? `${runningSlots} active lane(s)` : `Idle · ${maxSlots} lanes ready`),
           ),
           h(RadialGauge, {
             valueLabel: `${runningSlots}/${maxSlots}`,
@@ -405,37 +397,21 @@ function LiveArchitectureDiagram({
         ),
         h(
           "div",
-          { className: "pt-2.5 border-t border-border flex items-center justify-between gap-2 text-[11px]" },
+          { className: "flex items-center justify-between gap-2 text-[11px]" },
           h("span", { className: "text-muted font-mono truncate min-w-0", title: workspaceSummary }, workspaceSummary),
-          h("span", { className: "font-semibold shrink-0 inline-flex items-center gap-1", style: { color: palette.accentText } }, "Fleet", h(ArrowRightIcon, { size: 11 })),
+          h("span", { className: "font-medium shrink-0 inline-flex items-center gap-1", style: { color: palette.accentText } }, "Fleet", h(ArrowRightIcon, { size: 11 })),
         ),
       ),
 
-      // CONNECTOR 1 -> 2
-      isWide
-        ? h(
-            "div",
-            { style: { display: "flex", alignItems: "center", justifyContent: "center" }, "aria-hidden": "true" },
-            h(
-              "svg",
-              { viewBox: "0 0 34 24", width: 34, height: 24, style: { width: "34px", height: "24px", overflow: "visible" } },
-              h("line", { x1: 2, y1: 12, x2: 24, y2: 12, stroke: palette.nodeStroke, strokeWidth: 1.5 }),
-              h("polygon", { points: "23,8 31,12 23,16", fill: palette.mutedStroke }),
-            ),
-          )
-        : null,
-
-      // STAGE 2: POLICY & PRETOOLUSE GATE
+      // STAGE 2: AUDIT LOG & PRETOOLUSE GATE
       h(
         "button",
         {
           type: "button",
           onClick: () => onSelectTab("security"),
-          style: {
-            background: palette.nodeBg,
-            borderColor: stage2Ok ? palette.nodeStroke : palette.dangerBorder,
-          },
-          className: "w-full h-full min-w-0 text-left rounded-lg p-3.5 border transition-colors flex flex-col justify-between gap-3 cursor-pointer",
+          className: `w-full h-full min-w-0 text-left px-4 py-3.5 bg-transparent hover:bg-bg-elevated/50 transition-colors flex flex-col justify-between gap-3 cursor-pointer border-0 ${
+            isWide ? "border-r border-border" : "border-b border-border"
+          }`,
         },
         h(
           "div",
@@ -445,12 +421,11 @@ function LiveArchitectureDiagram({
             { className: "min-w-0 flex-1 space-y-1" },
             h(
               "div",
-              { className: "text-[10px] font-bold tracking-wider uppercase inline-flex items-center gap-1", style: { color: selOk ? palette.okText : palette.dangerText } },
-              h(selOk ? ShieldCheck : ShieldAlert, { size: 11, className: "shrink-0" }),
-              "2 · AUDIT LOG & PRETOOLUSE GATE",
+              { className: "text-[10px] font-mono font-semibold tracking-wider uppercase", style: { color: selOk ? palette.okText : palette.dangerText } },
+              "02 · AUDIT & GATE",
             ),
-            h("div", { className: "text-[15px] font-bold text-text-strong leading-tight" }, selTotal === 0 && selVerified === 0 && !selOk ? "Host Verification Unavailable" : selOk ? "SHA-256 Log Intact" : "Log Integrity Alert"),
-            h("div", { className: "text-[11px] text-muted" }, `${selVerified.toLocaleString()} log entries verified · ${hostRuleCount} host rules`),
+            h("div", { className: "text-[14px] font-semibold text-text-strong leading-tight" }, selTotal === 0 && selVerified === 0 && !selOk ? "Verification Unavailable" : selOk ? "SHA-256 Log Intact" : "Log Integrity Alert"),
+            h("div", { className: "text-[11.5px] text-muted" }, `${selVerified.toLocaleString()} entries · ${hostRuleCount} host rules`),
           ),
           h(RadialGauge, {
             valueLabel: selOk ? "100%" : selTotal === 0 && selVerified === 0 ? "--" : "!",
@@ -462,83 +437,44 @@ function LiveArchitectureDiagram({
         ),
         h(
           "div",
-          { className: "pt-2.5 border-t border-border flex items-center justify-between gap-2 text-[11px]" },
-          h("span", { className: "text-muted font-mono truncate min-w-0" }, `${circuitStatus === "CLOSED" ? "Cloud Link: Healthy" : circuitStatus === "HALF_OPEN" ? "Cloud Link: Recovering" : "Cloud Link: Outage"} · Outage: ${failLabel === "Fail-Closed" ? "Block destructive" : "Allow"}`),
-          h("span", { className: "font-semibold shrink-0 inline-flex items-center gap-1", style: { color: palette.accentText } }, "Policy", h(ArrowRightIcon, { size: 11 })),
+          { className: "flex items-center justify-between gap-2 text-[11px]" },
+          h("span", { className: "text-muted font-mono truncate min-w-0" }, `${circuitStatus === "CLOSED" ? "Cloud Link: Healthy" : circuitStatus === "HALF_OPEN" ? "Recovering" : "Outage"} · ${failLabel === "Fail-Closed" ? "Block on outage" : "Allow on outage"}`),
+          h("span", { className: "font-medium shrink-0 inline-flex items-center gap-1", style: { color: palette.accentText } }, "Policy", h(ArrowRightIcon, { size: 11 })),
         ),
       ),
 
-      // DUAL-BRANCH CONNECTOR 2 -> (3A / 3B)
-      isWide
-        ? h(
-            "div",
-            { style: { display: "flex", alignItems: "center", justifyContent: "center" }, "aria-hidden": "true" },
-            h(
-              "svg",
-              { viewBox: "0 0 44 160", width: 44, height: 160, style: { width: "44px", height: "100%" }, preserveAspectRatio: "none" },
-              h("path", { d: "M 0 68 C 20 68, 20 38, 35 38", fill: "none", stroke: palette.nodeStroke, strokeWidth: 1.4 }),
-              h("polygon", { points: "34,34 42,38 34,42", fill: palette.mutedStroke }),
-              h("path", {
-                d: "M 0 92 C 20 92, 20 122, 35 122",
-                fill: "none",
-                stroke: cloudReachable && circuitStatus === "CLOSED" ? palette.accentStroke : palette.warnStroke,
-                strokeWidth: 1.6,
-              }),
-              h("polygon", {
-                points: "34,118 42,122 34,126",
-                fill: cloudReachable && circuitStatus === "CLOSED" ? palette.accentStroke : palette.warnStroke,
-              }),
-            ),
-          )
-        : null,
-
-      // STAGE 3 DUAL STACK: LOCAL STORE + / ML GOVERNED MEMORY
+      // STAGE 3: SPLIT LOCAL SQLITE + / ML CLOUD MEMORY
       h(
         "div",
-        { className: "min-w-0 flex flex-col justify-between gap-2.5" },
-        // 3A: LOCAL RUNTIME STORE
+        { className: "min-w-0 flex flex-col divide-y divide-border" },
         h(
           "button",
           {
             type: "button",
             onClick: () => onSelectTab("memory"),
-            style: { background: palette.nodeBg, borderColor: palette.nodeStroke },
-            className: "w-full flex-1 text-left rounded-xl p-3 border hover:border-border-strong transition-colors cursor-pointer space-y-1",
+            className: "w-full flex-1 text-left px-4 py-2.5 bg-transparent hover:bg-bg-elevated/50 transition-colors cursor-pointer border-0 space-y-0.5",
           },
-          h("div", { className: "text-[10px] font-bold tracking-wider uppercase text-muted inline-flex items-center gap-1" }, h(HardDriveIcon, { size: 11, className: "shrink-0" }), "3A · LOCAL RUNTIME STORE"),
-          h("div", { className: "text-[13px] font-bold text-text-strong leading-tight" }, `${localMemoriesCount} active · ${localScans} SQLite scans`),
-          h("div", { className: "text-[11px] text-muted truncate" }, "Host SQLite semantic & episodic index"),
+          h("div", { className: "text-[10px] font-mono font-semibold tracking-wider uppercase text-muted" }, "03A · LOCAL SQLITE"),
+          h("div", { className: "text-[13px] font-semibold text-text-strong leading-tight" }, `${localMemoriesCount} active · ${localScans} scans`),
         ),
-        // 3B: / ML GOVERNED MEMORY
         h(
           "button",
           {
             type: "button",
             onClick: () => onSelectTab("memory"),
-            style: {
-              background: palette.nodeBg,
-              borderColor: cloudReachable ? palette.nodeStroke : palette.warnBorder,
-              borderLeftWidth: "3px",
-              borderLeftColor: cloudReachable ? palette.accentStroke : palette.warnStroke,
-            },
-            className: "w-full flex-1 text-left rounded-lg p-3 border transition-colors cursor-pointer space-y-1",
+            className: "w-full flex-1 text-left px-4 py-2.5 bg-transparent hover:bg-bg-elevated/50 transition-colors cursor-pointer border-0 space-y-0.5",
+            style: { borderLeftWidth: "2px", borderLeftStyle: "solid", borderLeftColor: cloudReachable ? palette.accentStroke : palette.warnStroke },
           },
           h(
             "div",
-            { className: "text-[10px] font-bold tracking-wider uppercase inline-flex items-center gap-1", style: { color: cloudReachable ? palette.accentText : palette.warnText } },
-            h(CloudIcon, { size: 11, className: "shrink-0" }),
-            "3B · / ML GOVERNED MEMORY",
+            { className: "flex items-center justify-between gap-2 text-[10px] font-mono font-semibold tracking-wider uppercase", style: { color: cloudReachable ? palette.accentText : palette.warnText } },
+            h("span", null, "03B · / ML CLOUD"),
+            h("span", { className: "inline-flex items-center gap-0.5 font-sans normal-case tracking-normal text-[11px]" }, "Ledger", h(ArrowRightIcon, { size: 10 })),
           ),
           h(
             "div",
-            { className: "text-[13px] font-bold text-text-strong leading-tight" },
+            { className: "text-[13px] font-semibold text-text-strong leading-tight" },
             cloudReachable ? `${cloudMemoriesCount} rules · p50 ${p50LatencyMs ?? "-"} ms` : "Connect API Key",
-          ),
-          h(
-            "div",
-            { className: "flex items-center justify-between gap-2 text-[11px]" },
-            h("span", { className: "text-muted truncate min-w-0" }, `Floor: ${minRedactPolicy}`),
-            h("span", { className: "font-semibold shrink-0 inline-flex items-center gap-1", style: { color: cloudReachable ? palette.accentText : palette.warnText } }, "Ledger", h(ArrowRightIcon, { size: 11 })),
           ),
         ),
       ),
@@ -574,7 +510,7 @@ function ActivityTimelineChart({
       h(
         "div",
         { className: "min-w-0" },
-        h("h3", { className: "text-[13px] font-semibold text-text-strong m-0 flex items-center gap-1.5" }, h(Activity, { size: 14, className: "text-accent" }), `Audit Pulse (${events.length} ${hideAuthNoise ? "signals" : "events"})`),
+        h("h3", { className: "text-[13px] font-semibold text-text-strong m-0" }, `Audit Pulse (${events.length} ${hideAuthNoise ? "signals" : "events"})`),
         h(
           "div",
           { className: "text-[11px] text-muted mt-0.5 min-h-[16px]" },
@@ -701,20 +637,18 @@ function ActivityTimelineChart({
         h("span", { className: "inline-flex items-center gap-1.5" }, h("span", { className: "w-2.5 h-2.5 rounded-sm", style: { background: palette.warnStroke } }), "Advisory"),
         h("span", { className: "inline-flex items-center gap-1.5" }, h("span", { className: "w-2.5 h-2.5 rounded-sm", style: { background: palette.dangerStroke } }), "Denied / Error"),
       ),
-      h(
-        "button",
-        {
-          type: "button",
-          "aria-pressed": hideAuthNoise,
-          onClick: onToggleAuthNoise,
-          className: "text-[10px] px-2 py-0.5 rounded border cursor-pointer inline-flex items-center gap-1",
-          style: hideAuthNoise
-            ? { color: palette.accentText, background: palette.accentBg, borderColor: palette.accentBorder }
-            : { borderColor: palette.nodeStroke, background: "transparent", color: palette.textMuted },
-        },
-        h(hideAuthNoise ? EyeOffIcon : Eye, { size: 10 }),
-        hideAuthNoise ? `Excluding ${hiddenPingCount} auth pings` : "Including auth pings",
-      ),
+      hiddenPingCount > 0 || !hideAuthNoise
+        ? h(
+            "button",
+            {
+              type: "button",
+              "aria-pressed": hideAuthNoise,
+              onClick: onToggleAuthNoise,
+              className: "text-[11px] text-muted hover:text-text bg-transparent border-0 p-0 cursor-pointer underline underline-offset-2",
+            },
+            hideAuthNoise ? `Show ${hiddenPingCount} hidden auth pings` : "Hide auth pings",
+          )
+        : null,
     ),
   );
 }
@@ -759,22 +693,19 @@ function CompositionAndDefenseCard({
     return { fsRules, boundaryRules };
   }, [securityControls]);
 
-  const r = 36;
-  const circ = 2 * Math.PI * r;
   const segs = [
     { id: "all", label: "API Access", val: counts.apiCount, color: palette.infoStroke },
     { id: "tools", label: "Tool Calls", val: counts.toolCount, color: palette.accentStroke },
     { id: "governance", label: "Governance", val: counts.govCount, color: palette.okStroke },
   ];
-  let acc = 0;
 
   return h(
     "div",
-    { className: "border border-border bg-card rounded-xl p-4 shadow-none flex flex-col justify-between gap-3 min-h-[224px]" },
+    { className: "border border-border bg-card rounded-lg p-4 flex flex-col justify-between gap-3.5" },
     h(
       "div",
       { className: "flex items-center justify-between gap-2" },
-      h("h3", { className: "text-[13px] font-semibold text-text-strong m-0 flex items-center gap-1.5" }, h(Layers, { size: 14, className: "text-accent" }), "Signal Mix & Enforcement SLOs"),
+      h("h3", { className: "text-[13px] font-semibold text-text-strong m-0" }, `Signal Mix (${counts.rawTotal})`),
       h(
         "button",
         {
@@ -788,85 +719,74 @@ function CompositionAndDefenseCard({
     ),
     h(
       "div",
-      { className: "flex items-center gap-5" },
+      { className: "space-y-3" },
+      // Slim proportional stacked bar (replaces bulky donut)
       h(
-        "svg",
-        { viewBox: "0 0 100 100", width: 96, height: 96, className: "w-24 h-24 shrink-0", role: "img", "aria-label": `Event composition donut across ${counts.rawTotal} events` },
-        h("circle", { cx: 50, cy: 50, r, fill: "none", stroke: palette.trackBg, strokeWidth: 11 }),
-        ...segs.map((seg) => {
-          const frac = seg.val / counts.total;
-          const len = frac * circ;
-          const offset = -acc * circ;
-          acc += frac;
-          if (seg.val <= 0) return null;
-          return h("circle", {
-            key: seg.label,
-            cx: 50,
-            cy: 50,
-            r,
-            fill: "none",
-            stroke: seg.color,
-            strokeWidth: 11,
-            strokeDasharray: `${len} ${circ - len}`,
-            strokeDashoffset: offset,
-            transform: "rotate(-90 50 50)",
-          });
-        }),
-        h("text", { x: 50, y: 47, textAnchor: "middle", fill: palette.textStrong, fontSize: counts.rawTotal >= 1000 ? 13 : 16, fontWeight: 700 }, String(counts.rawTotal)),
-        h("text", { x: 50, y: 60, textAnchor: "middle", fill: palette.textMuted, fontSize: 9 }, "SIGNALS"),
+        "div",
+        {
+          className: "h-2 w-full rounded-full overflow-hidden flex gap-0.5",
+          style: { background: palette.trackBg },
+          role: "img",
+          "aria-label": `Event composition across ${counts.rawTotal} signals: ${counts.apiCount} API access, ${counts.toolCount} tool calls, ${counts.govCount} governance`,
+        },
+        ...segs.map((seg) =>
+          seg.val > 0
+            ? h("div", {
+                key: seg.label,
+                style: { width: `${(seg.val / counts.total) * 100}%`, background: seg.color },
+                className: "h-full rounded-full",
+              })
+            : null,
+        ),
       ),
       h(
         "div",
-        { className: "flex-1 min-w-0 space-y-2.5" },
+        { style: { display: "grid", gridTemplateColumns: "repeat(3, minmax(0, 1fr))", gap: "6px" }, className: "text-[11px]" },
+        ...segs.map((seg) => {
+          const isSelected = activeEventFilter === seg.id && seg.id !== "all";
+          return h(
+            "button",
+            {
+              key: seg.label,
+              type: "button",
+              onClick: () => onSelectFilter(isSelected ? "all" : seg.id),
+              style: isSelected ? { background: palette.accentBg, borderColor: palette.accentBorder } : { background: "transparent", borderColor: "transparent" },
+              className: "min-w-0 text-left rounded-md px-1.5 py-1 border cursor-pointer hover:bg-bg-elevated transition-colors",
+              title: `Filter Flight Recorder by ${seg.label}`,
+            },
+            h(
+              "div",
+              { className: "flex items-center gap-1.5 text-muted truncate" },
+              h("span", { className: "w-1.5 h-1.5 rounded-full shrink-0", style: { background: seg.color } }),
+              seg.label,
+            ),
+            h("div", { className: "font-mono font-semibold text-text-strong text-[14px] tabular-nums" }, `${seg.val}`),
+          );
+        }),
+      ),
+      h(
+        "div",
+        { className: "space-y-1.5 pt-2.5 border-t border-border text-[11.5px]" },
         h(
           "div",
-          { style: { display: "grid", gridTemplateColumns: "repeat(3, minmax(0, 1fr))", gap: "6px" }, className: "text-[11px]" },
-          ...segs.map((seg) => {
-            const isSelected = activeEventFilter === seg.id && seg.id !== "all";
-            return h(
-              "button",
-              {
-                key: seg.label,
-                type: "button",
-                onClick: () => onSelectFilter(isSelected ? "all" : seg.id),
-                style: isSelected ? { background: palette.accentBg, borderColor: palette.accentBorder } : { background: "transparent", borderColor: "transparent" },
-                className: "min-w-0 text-left rounded-md px-1.5 py-1 border cursor-pointer hover:bg-bg-elevated transition-colors",
-                title: `Filter Flight Recorder by ${seg.label}`,
-              },
-              h(
-                "div",
-                { className: "flex items-center gap-1 text-muted truncate" },
-                h("span", { className: "w-2 h-2 rounded-full shrink-0", style: { background: seg.color } }),
-                seg.label,
-              ),
-              h("div", { className: "font-mono font-bold text-text-strong text-[13px]" }, `${seg.val}`),
-            );
-          }),
+          { className: "flex items-center justify-between gap-2" },
+          h("span", { className: "text-muted" }, "Host Defense"),
+          h("span", { className: "font-mono text-text-strong font-medium tabular-nums" }, `${layers.fsRules} FS · ${layers.boundaryRules} boundary`),
         ),
         h(
           "div",
-          { className: "space-y-1.5 pt-1.5 border-t border-border text-[11px]" },
+          { className: "flex items-center justify-between gap-2" },
+          h("span", { className: "text-muted" }, "/ ml Latency (p50 / p95)"),
+          h("span", { className: "font-mono text-text-strong font-medium tabular-nums" }, latencyStats?.p50Ms != null ? `${latencyStats.p50Ms} ms / ${latencyStats.p95Ms} ms` : "-"),
+        ),
+        h(
+          "div",
+          { className: "flex items-center justify-between gap-2" },
+          h("span", { className: "text-muted" }, "Cloud Link & Blocks"),
           h(
-            "div",
-            { className: "flex items-center justify-between gap-2" },
-            h("span", { className: "text-muted inline-flex items-center gap-1" }, h(ShieldCheck, { size: 11, className: "shrink-0" }), "L1/L2 Host Defense"),
-            h("span", { className: "font-mono text-text-strong font-medium" }, `${layers.fsRules} FS · ${layers.boundaryRules} boundary`),
-          ),
-          h(
-            "div",
-            { className: "flex items-center justify-between gap-2" },
-            h("span", { className: "text-muted inline-flex items-center gap-1" }, h(TimerIcon, { size: 11, className: "shrink-0" }), "L3 / ml Latency (p50 / p95)"),
-            h("span", { className: "font-mono text-text-strong font-medium" }, latencyStats?.p50Ms != null ? `${latencyStats.p50Ms} ms / ${latencyStats.p95Ms} ms` : "-"),
-          ),
-          h(
-            "div",
-            { className: "flex items-center justify-between gap-2" },
-            h("span", { className: "text-muted inline-flex items-center gap-1" }, h(ShieldBanIcon, { size: 11, className: "shrink-0" }), "Circuit & Gate Blocks"),
-            h(
-              "span",
-              { className: "font-mono font-semibold", style: { color: cloudReachable && circuitStatus === "CLOSED" ? palette.okText : palette.warnText } },
-              cloudReachable ? `${circuitStatus} · ${gateMetrics?.gateBlocks || 0} blk` : "Disconnected",
-            ),
+            "span",
+            { className: "font-mono font-semibold tabular-nums", style: { color: cloudReachable && circuitStatus === "CLOSED" ? palette.okText : palette.warnText } },
+            cloudReachable ? `${circuitStatus === "CLOSED" ? "Healthy" : circuitStatus} · ${gateMetrics?.gateBlocks || 0} blk` : "Disconnected",
           ),
         ),
       ),
@@ -4371,26 +4291,61 @@ function KiroObservatoryApp() {
 
   return h(
     "div",
-    { className: "px-6 pt-4 pb-12 max-w-6xl mx-auto space-y-5" },
+    { className: "px-6 pt-4 pb-12 max-w-6xl mx-auto space-y-4 tabular-nums" },
 
-    // HEADER BAR (Pure production operator chrome: single clean row on desktop)
+    // UNIFIED HEADER + INLINE STATUS READOUT (collapses Verdict Banner into header chrome)
     h(
       "div",
-      { className: "flex flex-wrap xl:flex-nowrap items-center justify-between gap-3 pb-3 border-b border-border" },
+      { className: "space-y-2.5" },
       h(
         "div",
-        { className: "flex items-center gap-2.5 min-w-0" },
-        h(Radar, { size: 22, className: "text-accent shrink-0" }),
+        { className: "flex flex-wrap xl:flex-nowrap items-center justify-between gap-3" },
         h(
           "div",
-          { className: "min-w-0" },
-          h("h1", { className: "text-lg font-bold tracking-tight text-text-strong m-0 leading-tight truncate" }, "/ ml Kiro Observatory"),
-          h("div", { className: "text-[12px] text-muted truncate" }, "Flight recorder, backtested guardrails & governed memory"),
+          { className: "min-w-0 space-y-0.5" },
+          h(
+            "div",
+            { className: "flex flex-wrap items-center gap-2.5" },
+            h("h1", { className: "text-[17px] font-semibold tracking-tight text-text-strong m-0 leading-tight" }, "/ ml Kiro Observatory"),
+            h(
+              "span",
+              { className: "inline-flex items-center gap-1.5 text-[11.5px] font-medium" },
+              h("span", {
+                className: "w-2 h-2 rounded-full shrink-0",
+                style: {
+                  background:
+                    verdictTone === "ok"
+                      ? palette.okStroke
+                      : verdictTone === "warn"
+                        ? palette.warnStroke
+                        : verdictTone === "danger"
+                          ? palette.dangerStroke
+                          : palette.mutedStroke,
+                },
+              }),
+              h(
+                "span",
+                {
+                  style: {
+                    color:
+                      verdictTone === "ok"
+                        ? palette.okText
+                        : verdictTone === "warn"
+                          ? palette.warnText
+                          : verdictTone === "danger"
+                            ? palette.dangerText
+                            : palette.textMuted,
+                  },
+                },
+                verdictTitle,
+              ),
+            ),
+          ),
+          h("div", { className: "text-[11.5px] text-muted truncate" }, verdictDetail),
         ),
-      ),
-      h(
-        "div",
-        { className: "flex flex-wrap items-center gap-2" },
+        h(
+          "div",
+          { className: "flex flex-wrap items-center gap-2" },
         // Top-level Namespace Switcher
         addingNamespace
           ? h(
@@ -4465,107 +4420,31 @@ function KiroObservatoryApp() {
           h(RefreshCw, { size: 13, className: loadingHost || loadingVault ? "animate-spin motion-reduce:animate-none" : "" }),
           lastRefreshedAt ? `Sync ${lastRefreshedAt}` : "Refresh",
         ),
-      ),
-    ),
-
-    // 2-SECOND PLAIN-ENGLISH SYSTEM VERDICT BANNER (restrained editorial status strip, zero tinted flood)
-    h(
-      "div",
-      {
-        className: "rounded-lg px-4 py-3 border bg-card flex flex-wrap items-center justify-between gap-3 min-h-[64px]",
-        style: {
-          borderColor: palette.nodeStroke,
-          borderLeftWidth: "3px",
-          borderLeftColor:
-            verdictTone === "ok"
-              ? palette.okStroke
-              : verdictTone === "warn"
-                ? palette.warnStroke
-                : verdictTone === "danger"
-                  ? palette.dangerStroke
-                  : palette.mutedStroke,
-        },
-      },
-      h(
-        "div",
-        { className: "flex items-start gap-2.5 min-w-0" },
-        h(verdictTone === "ok" || verdictTone === "muted" ? CheckCircle2 : AlertTriangle, {
-          size: 18,
-          style: {
-            color:
-              verdictTone === "ok"
-                ? palette.okText
-                : verdictTone === "warn"
-                  ? palette.warnText
-                  : verdictTone === "danger"
-                    ? palette.dangerText
-                    : palette.textMuted,
-            marginTop: "2px",
-            flexShrink: 0,
-          },
-        }),
-        h(
-          "div",
-          { className: "min-w-0" },
-          h(
-            "div",
-            {
-              className: "text-[13px] font-semibold leading-snug",
-              style: {
-                color:
-                  verdictTone === "ok"
-                    ? palette.okText
-                    : verdictTone === "warn"
-                      ? palette.warnText
-                      : verdictTone === "danger"
-                        ? palette.dangerText
-                        : palette.textStrong,
-              },
-            },
-            verdictTitle,
-          ),
-          h("div", { className: "text-[12px] text-text mt-0.5" }, verdictDetail),
-        ),
-      ),
-      cloudDisconnected
-        ? h(
-            "button",
-            {
-              type: "button",
-              onClick: () => setTab("fleet"),
-              className: "px-3 py-1.5 rounded-md bg-accent text-white text-[12px] font-medium border-0 cursor-pointer shrink-0 inline-flex items-center gap-1.5",
-            },
-            h(Key, { size: 13 }),
-            "Configure / ml Key",
-          )
-        : openFailures.length > 0
+        cloudDisconnected
           ? h(
-              "div",
-              { className: "flex items-center gap-1.5 shrink-0" },
-              openFailures.length === 1
-                ? h(
-                    "button",
-                    {
-                      type: "button",
-                      onClick: () => handleTriage(String(openFailures[0].signature || openFailures[0].error || ""), "acknowledged", "Acknowledged from verdict banner"),
-                      className: "px-2.5 py-1.5 rounded-md border border-border bg-transparent text-text text-[12px] cursor-pointer inline-flex items-center gap-1",
-                    },
-                    h(CheckIcon, { size: 12 }),
-                    "Ack",
-                  )
-                : null,
-              h(
+              "button",
+              {
+                type: "button",
+                onClick: openConnectionSettings,
+                className: "px-3 py-1.5 rounded-md bg-accent text-white text-[12px] font-medium border-0 cursor-pointer shrink-0 inline-flex items-center gap-1.5",
+              },
+              h(Key, { size: 12 }),
+              "Configure Key",
+            )
+          : openFailures.length > 0
+            ? h(
                 "button",
                 {
                   type: "button",
                   onClick: jumpToHardening,
-                  className: "px-3 py-1.5 rounded-md border border-border bg-card text-text text-[12px] font-medium cursor-pointer inline-flex items-center gap-1.5",
+                  className: "px-2.5 py-1.5 rounded-md border border-border bg-bg-elevated text-text hover:border-accent text-[12px] font-medium cursor-pointer shrink-0 inline-flex items-center gap-1.5",
                 },
-                h(Play, { size: 12 }),
-                `Backtest ${openFailures.length} Failure${openFailures.length === 1 ? "" : "s"}`,
-              ),
-            )
-          : null,
+                h(Play, { size: 11 }),
+                `Backtest ${openFailures.length}`,
+              )
+            : null,
+      ),
+    ),
     ),
 
     // Error Alert
@@ -4688,10 +4567,10 @@ function KiroObservatoryApp() {
             onSelectTab: setTab,
           }),
 
-          // 2. Visual Telemetry Pair (ping-filtered Pulse + clickable Donut cross-filter)
+          // 2. Asymmetric 65/35 Visual Telemetry Pair (Pulse focal + compact Signal Mix ledger)
           h(
             "div",
-            { className: "grid gap-4 lg:grid-cols-2" },
+            { className: "grid gap-4 lg:grid-cols-[1.65fr_1fr]" },
             h(ActivityTimelineChart, {
               events: pulseEvents,
               timeRange,
@@ -4737,15 +4616,11 @@ function KiroObservatoryApp() {
               h(
                 "div",
                 { className: "flex items-center gap-2" },
-                h(openFailures.length > 0 ? Sparkles : ShieldCheck, {
-                  size: 16,
-                  style: { color: openFailures.length > 0 ? palette.warnText : palette.okText },
-                }),
                 h(
                   "h3",
-                  { className: "text-[14px] font-semibold text-text-strong m-0" },
+                  { className: "text-[13px] font-semibold text-text-strong m-0" },
                   openFailures.length > 0
-                    ? "Self-Healing Guardrail Queue (Review & Backtest Before Promoting)"
+                    ? "Self-Healing Guardrail Queue"
                     : "Self-Healing Guardrail Queue",
                 ),
               ),
@@ -4953,46 +4828,46 @@ function KiroObservatoryApp() {
                   )
                 : h(
                     "div",
-                    { className: "grid gap-2.5 md:grid-cols-2" },
+                    { className: "divide-y divide-border rounded-md border border-border overflow-hidden" },
                     ...displayedFailures.slice(0, 6).map((f, idx) => {
                       const sig = String(f.signature || f.error || idx);
+                      const [sigTool, ...sigRest] = sig.split("|||");
+                      const displayTool = sigRest.length > 0 ? sigTool : f.tool_kind || "runtime";
+                      const displayMsg = sigRest.length > 0 ? sigRest.join(" | ") : sig;
                       const tri = triageState[sig];
                       return h(
                         "div",
-                        { key: sig, className: "p-3 rounded-lg bg-card border border-border flex flex-col justify-between gap-2.5" },
+                        { key: sig, className: "px-3.5 py-2.5 bg-bg-elevated/40 flex flex-wrap items-center justify-between gap-3" },
                         h(
                           "div",
-                          { className: "space-y-1" },
+                          { className: "min-w-0 flex-1 space-y-0.5" },
                           h(
                             "div",
-                            { className: "flex items-center justify-between gap-2" },
-                            h("span", { className: "font-mono text-[12px] font-semibold text-text-strong break-all" }, sig),
-                            h(
-                              "div",
-                              { className: "flex items-center gap-1 shrink-0" },
-                              tri ? h(Pill, { tone: tri.status === "compiled" ? "ok" : "muted", palette }, tri.status) : null,
-                              f.trend ? h(Pill, { tone: f.trend === "rising" ? "danger" : "warn", palette }, String(f.trend)) : null,
-                              h(Pill, { tone: "danger", palette }, `${f.hits ?? f.count ?? f.occurrences ?? 0} hits`),
-                            ),
+                            { className: "flex flex-wrap items-center gap-2" },
+                            h(Pill, { tone: "muted", palette }, displayTool),
+                            h("span", { className: "font-mono text-[12.5px] font-medium text-text-strong break-words" }, displayMsg),
+                            tri ? h(Pill, { tone: tri.status === "compiled" ? "ok" : "muted", palette }, tri.status) : null,
+                            f.trend ? h(Pill, { tone: f.trend === "rising" ? "danger" : "warn", palette }, String(f.trend)) : null,
+                            h(Pill, { tone: "danger", palette }, `${f.hits ?? f.count ?? f.occurrences ?? 0} hits`),
                           ),
                           h(
                             "div",
                             { className: "text-[11px] text-muted" },
-                            `Seen across ${f.sessions || 1} session(s) over ${f.days || 1} day(s). Draft a rule and dry-run backtest against your Flight Recorder before activating.`,
+                            `Seen across ${f.sessions || 1} session(s) over ${f.days || 1} day(s) · Backtest against Flight Recorder history before saving`,
                           ),
                         ),
                         h(
                           "div",
-                          { className: "flex flex-wrap items-center gap-1.5" },
+                          { className: "flex items-center gap-2 shrink-0" },
                           h(
                             "button",
                             {
                               type: "button",
                               onClick: () => openDraftWorkbench(f, true),
-                              className: "px-2.5 py-1 rounded-md bg-accent text-white text-[11px] font-medium border-0 cursor-pointer inline-flex items-center gap-1",
+                              className: "px-2.5 py-1 rounded-md bg-accent text-white text-[11.5px] font-medium border-0 cursor-pointer inline-flex items-center gap-1",
                             },
-                            h(ShieldCheck, { size: 12 }),
-                            "Draft & Backtest Rule",
+                            h(Play, { size: 11 }),
+                            "Draft & Backtest",
                           ),
                           tri && tri.status !== "open"
                             ? h(
@@ -5000,9 +4875,8 @@ function KiroObservatoryApp() {
                                 {
                                   type: "button",
                                   onClick: () => handleTriage(sig, "open"),
-                                  className: "px-2 py-1 rounded-md border border-border bg-bg-elevated text-text text-[11px] cursor-pointer inline-flex items-center gap-1",
+                                  className: "px-1.5 py-1 bg-transparent border-0 text-muted hover:text-text text-[11px] cursor-pointer",
                                 },
-                                h(RotateCcw, { size: 11 }),
                                 "Reopen",
                               )
                             : h(
@@ -5013,9 +4887,8 @@ function KiroObservatoryApp() {
                                   {
                                     type: "button",
                                     onClick: () => handleTriage(sig, "acknowledged", "Acknowledged by operator"),
-                                    className: "px-2 py-1 rounded-md border border-border bg-bg-elevated text-text text-[11px] cursor-pointer inline-flex items-center gap-1",
+                                    className: "px-1.5 py-1 bg-transparent border-0 text-muted hover:text-text text-[11px] cursor-pointer",
                                   },
-                                  h(CheckIcon, { size: 11 }),
                                   "Ack",
                                 ),
                                 h(
@@ -5023,9 +4896,8 @@ function KiroObservatoryApp() {
                                   {
                                     type: "button",
                                     onClick: () => handleTriage(sig, "muted", "Muted benign failure"),
-                                    className: "px-2 py-1 rounded-md border border-border bg-transparent text-muted hover:text-text text-[11px] cursor-pointer inline-flex items-center gap-1",
+                                    className: "px-1.5 py-1 bg-transparent border-0 text-muted hover:text-text text-[11px] cursor-pointer",
                                   },
-                                  h(EyeOffIcon, { size: 11 }),
                                   "Mute",
                                 ),
                               ),
