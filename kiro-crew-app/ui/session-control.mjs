@@ -24,11 +24,11 @@ export default function ObservatorySessionControl({ session, onClose }) {
   const theme = useTheme ? useTheme() : { mode: "light" };
   const isDark = detectIsDark(theme);
   const okStyle = isDark
-    ? { color: "#a3b87a", background: "rgba(122,139,86,0.14)", borderColor: "rgba(163,184,122,0.28)" }
-    : { color: "#4b592e", background: "rgba(92,108,59,0.09)", borderColor: "rgba(92,108,59,0.24)" };
+    ? { color: "#6bc49c", background: "rgba(107,196,156,0.11)", borderColor: "rgba(107,196,156,0.26)" }
+    : { color: "#276749", background: "rgba(39,103,73,0.08)", borderColor: "rgba(39,103,73,0.22)" };
   const warnStyle = isDark
-    ? { color: "#d9a441", background: "rgba(217,164,65,0.12)", borderColor: "rgba(217,164,65,0.28)" }
-    : { color: "#7c5115", background: "rgba(138,90,25,0.09)", borderColor: "rgba(138,90,25,0.24)" };
+    ? { color: "#d9a959", background: "rgba(217,169,89,0.11)", borderColor: "rgba(217,169,89,0.26)" }
+    : { color: "#8a5a19", background: "rgba(138,90,25,0.08)", borderColor: "rgba(138,90,25,0.22)" };
 
   const s = session || {};
   const [status, setStatus] = useState(null);

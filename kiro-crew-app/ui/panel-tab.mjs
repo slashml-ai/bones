@@ -23,10 +23,11 @@ export default function BonesVaultPanelTab() {
   const api = useAppApi ? useAppApi() : null;
   const theme = useTheme ? useTheme() : { mode: "light" };
   const isDark = detectIsDark(theme);
-  const accentText = isDark ? "#8ca8ec" : "#26428b";
-  const accentBg = isDark ? "rgba(52,86,174,0.16)" : "rgba(52,86,174,0.08)";
-  const accentBorder = isDark ? "rgba(124,154,232,0.32)" : "rgba(52,86,174,0.24)";
-  const accentStroke = isDark ? "#6d8ce0" : "#3456ae";
+  // Inherit Kiro Crew's native host accent tokens (OVERRIDE: brand: Kiro Crew host CSS tokens)
+  const accentText = isDark ? "var(--accent-light, #b794f4)" : "var(--accent, #5b3cc4)";
+  const accentBg = isDark ? "rgba(155,114,242,0.12)" : "rgba(91,60,196,0.08)";
+  const accentBorder = isDark ? "rgba(155,114,242,0.28)" : "rgba(91,60,196,0.22)";
+  const accentStroke = isDark ? "var(--accent, #9b72f2)" : "var(--accent, #5b3cc4)";
   const trackBg = isDark ? "rgba(255,255,255,0.10)" : "rgba(15,23,42,0.10)";
 
   const [namespace, setNamespace] = useState("kirocrew-guardian");
