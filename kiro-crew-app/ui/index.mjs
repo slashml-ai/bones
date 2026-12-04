@@ -98,55 +98,55 @@ function detectIsDark(theme) {
 function getPalette(isDark) {
   if (isDark) {
     return {
-      okText: "#6ee7b7",
-      okBg: "rgba(16, 185, 129, 0.16)",
-      okBorder: "rgba(52, 211, 153, 0.38)",
-      okStroke: "#34d399",
-      warnText: "#fcd34d",
-      warnBg: "rgba(245, 158, 11, 0.16)",
-      warnBorder: "rgba(251, 191, 36, 0.40)",
-      warnStroke: "#fbbf24",
-      dangerText: "#fca5a5",
-      dangerBg: "rgba(239, 68, 68, 0.18)",
-      dangerBorder: "rgba(248, 113, 113, 0.42)",
-      dangerStroke: "#f87171",
-      accentText: "#5eead4",
-      accentBg: "rgba(20, 184, 166, 0.16)",
-      accentBorder: "rgba(45, 212, 191, 0.40)",
-      accentStroke: "#2dd4bf",
-      infoStroke: "#60a5fa",
-      mutedStroke: "#6b7280",
-      nodeBg: "rgba(255, 255, 255, 0.03)",
-      nodeStroke: "rgba(255, 255, 255, 0.14)",
-      trackBg: "rgba(255, 255, 255, 0.09)",
+      okText: "#a3b87a",
+      okBg: "rgba(122, 139, 86, 0.14)",
+      okBorder: "rgba(163, 184, 122, 0.28)",
+      okStroke: "#8fa666",
+      warnText: "#d9a441",
+      warnBg: "rgba(217, 164, 65, 0.12)",
+      warnBorder: "rgba(217, 164, 65, 0.28)",
+      warnStroke: "#c99535",
+      dangerText: "#df7a7e",
+      dangerBg: "rgba(159, 58, 62, 0.16)",
+      dangerBorder: "rgba(223, 122, 126, 0.30)",
+      dangerStroke: "#c95b60",
+      accentText: "#8ca8ec",
+      accentBg: "rgba(52, 86, 174, 0.16)",
+      accentBorder: "rgba(124, 154, 232, 0.32)",
+      accentStroke: "#6d8ce0",
+      infoStroke: "#6f9db3",
+      mutedStroke: "#666d7a",
+      nodeBg: "#181a1f",
+      nodeStroke: "rgba(255, 255, 255, 0.10)",
+      trackBg: "rgba(255, 255, 255, 0.08)",
       textStrong: "#f3f4f6",
-      textMuted: "#9ca3af",
+      textMuted: "#9aa1ae",
     };
   }
   return {
-    okText: "#065f46",
-    okBg: "rgba(16, 185, 129, 0.13)",
-    okBorder: "rgba(5, 150, 105, 0.35)",
-    okStroke: "#059669",
-    warnText: "#92400e",
-    warnBg: "rgba(245, 158, 11, 0.15)",
-    warnBorder: "rgba(217, 119, 6, 0.38)",
-    warnStroke: "#d97706",
-    dangerText: "#991b1b",
-    dangerBg: "rgba(239, 68, 68, 0.13)",
-    dangerBorder: "rgba(220, 38, 38, 0.36)",
-    dangerStroke: "#dc2626",
-    accentText: "#0f766e",
-    accentBg: "rgba(15, 118, 110, 0.10)",
-    accentBorder: "rgba(15, 118, 110, 0.34)",
-    accentStroke: "#0f766e",
-    infoStroke: "#2563eb",
-    mutedStroke: "#94a3b8",
-    nodeBg: "rgba(15, 23, 42, 0.025)",
-    nodeStroke: "rgba(15, 23, 42, 0.14)",
-    trackBg: "rgba(15, 23, 42, 0.09)",
+    okText: "#4b592e",
+    okBg: "rgba(92, 108, 59, 0.09)",
+    okBorder: "rgba(92, 108, 59, 0.24)",
+    okStroke: "#5c6c3b",
+    warnText: "#7c5115",
+    warnBg: "rgba(138, 90, 25, 0.09)",
+    warnBorder: "rgba(138, 90, 25, 0.24)",
+    warnStroke: "#8a5a19",
+    dangerText: "#8a2f33",
+    dangerBg: "rgba(159, 58, 62, 0.08)",
+    dangerBorder: "rgba(159, 58, 62, 0.24)",
+    dangerStroke: "#9f3a3e",
+    accentText: "#26428b",
+    accentBg: "rgba(52, 86, 174, 0.08)",
+    accentBorder: "rgba(52, 86, 174, 0.24)",
+    accentStroke: "#3456ae",
+    infoStroke: "#4e7c92",
+    mutedStroke: "#9ca3af",
+    nodeBg: "#ffffff",
+    nodeStroke: "#dcdcd6",
+    trackBg: "#ecece6",
     textStrong: "#111827",
-    textMuted: "#4b5563",
+    textMuted: "#5b6472",
   };
 }
 
@@ -165,7 +165,7 @@ function Pill({ tone = "muted", palette, children }) {
     "span",
     {
       style,
-      className: `inline-flex items-center gap-1 text-[11px] px-2 py-0.5 rounded-full font-medium whitespace-nowrap border ${
+      className: `inline-flex items-center gap-1 text-[10.5px] font-mono px-1.5 py-0.5 rounded font-medium whitespace-nowrap border ${
         style ? "" : "bg-bg-elevated text-muted border-border"
       }`,
     },
@@ -278,27 +278,16 @@ function triggerDownload(filename, content, mime = "application/json") {
 // VISUALIZATION 1: RESPONSIVE LIVE GOVERNANCE PIPELINE (HTML CARDS + SVG FLOW/RINGS)
 // =============================================================================
 function RadialGauge({ valueLabel, pct, stroke, textColor, trackBg }) {
-  const r = 17;
-  const c = 2 * Math.PI * r;
-  const clamped = Math.max(0.05, Math.min(1, pct));
-  const offset = c * (1 - clamped);
+  const barPct = Math.round(Math.max(4, Math.min(100, (pct || 0) * 100)));
   return h(
-    "svg",
-    { viewBox: "0 0 44 44", width: 44, height: 44, className: "w-11 h-11 shrink-0 block", "aria-hidden": "true" },
-    h("circle", { cx: 22, cy: 22, r, fill: "none", stroke: trackBg, strokeWidth: 4 }),
-    h("circle", {
-      cx: 22,
-      cy: 22,
-      r,
-      fill: "none",
-      stroke,
-      strokeWidth: 4,
-      strokeDasharray: c,
-      strokeDashoffset: offset,
-      strokeLinecap: "round",
-      transform: "rotate(-90 22 22)",
-    }),
-    h("text", { x: 22, y: 25.5, textAnchor: "middle", fill: textColor, fontSize: 10, fontWeight: 700 }, valueLabel),
+    "div",
+    { className: "shrink-0 text-right min-w-[56px] space-y-1.5", "aria-hidden": "true" },
+    h("div", { className: "text-[18px] font-semibold font-mono tabular-nums leading-none tracking-tight", style: { color: textColor } }, valueLabel),
+    h(
+      "div",
+      { className: "h-1 w-14 ml-auto rounded-full overflow-hidden", style: { background: trackBg } },
+      h("div", { className: "h-full rounded-full", style: { width: `${barPct}%`, background: stroke } }),
+    ),
   );
 }
 
@@ -428,8 +417,8 @@ function LiveArchitectureDiagram({
             h(
               "svg",
               { viewBox: "0 0 34 24", width: 34, height: 24, style: { width: "34px", height: "24px", overflow: "visible" } },
-              h("line", { x1: 2, y1: 12, x2: 24, y2: 12, stroke: palette.okStroke, strokeWidth: 2, strokeDasharray: "4 3" }),
-              h("polygon", { points: "23,7.5 32,12 23,16.5", fill: palette.okStroke }),
+              h("line", { x1: 2, y1: 12, x2: 24, y2: 12, stroke: palette.nodeStroke, strokeWidth: 1.5 }),
+              h("polygon", { points: "23,8 31,12 23,16", fill: palette.mutedStroke }),
             ),
           )
         : null,
@@ -442,9 +431,9 @@ function LiveArchitectureDiagram({
           onClick: () => onSelectTab("security"),
           style: {
             background: palette.nodeBg,
-            borderColor: stage2Ok ? palette.okBorder : palette.dangerBorder,
+            borderColor: stage2Ok ? palette.nodeStroke : palette.dangerBorder,
           },
-          className: "w-full h-full min-w-0 text-left rounded-xl p-3.5 border transition-colors flex flex-col justify-between gap-3 cursor-pointer",
+          className: "w-full h-full min-w-0 text-left rounded-lg p-3.5 border transition-colors flex flex-col justify-between gap-3 cursor-pointer",
         },
         h(
           "div",
@@ -485,16 +474,16 @@ function LiveArchitectureDiagram({
             h(
               "svg",
               { viewBox: "0 0 44 160", width: 44, height: 160, style: { width: "44px", height: "100%" }, preserveAspectRatio: "none" },
-              h("path", { d: "M 0 68 C 20 68, 20 38, 35 38", fill: "none", stroke: palette.mutedStroke, strokeWidth: 1.75, strokeDasharray: "4 3" }),
-              h("polygon", { points: "34,33.5 43,38 34,42.5", fill: palette.mutedStroke }),
+              h("path", { d: "M 0 68 C 20 68, 20 38, 35 38", fill: "none", stroke: palette.nodeStroke, strokeWidth: 1.4 }),
+              h("polygon", { points: "34,34 42,38 34,42", fill: palette.mutedStroke }),
               h("path", {
                 d: "M 0 92 C 20 92, 20 122, 35 122",
                 fill: "none",
                 stroke: cloudReachable && circuitStatus === "CLOSED" ? palette.accentStroke : palette.warnStroke,
-                strokeWidth: 2.25,
+                strokeWidth: 1.6,
               }),
               h("polygon", {
-                points: "34,117.5 43,122 34,126.5",
+                points: "34,118 42,122 34,126",
                 fill: cloudReachable && circuitStatus === "CLOSED" ? palette.accentStroke : palette.warnStroke,
               }),
             ),
@@ -525,10 +514,12 @@ function LiveArchitectureDiagram({
             type: "button",
             onClick: () => onSelectTab("memory"),
             style: {
-              background: cloudReachable ? palette.accentBg : palette.warnBg,
-              borderColor: cloudReachable ? palette.accentBorder : palette.warnBorder,
+              background: palette.nodeBg,
+              borderColor: cloudReachable ? palette.nodeStroke : palette.warnBorder,
+              borderLeftWidth: "3px",
+              borderLeftColor: cloudReachable ? palette.accentStroke : palette.warnStroke,
             },
-            className: "w-full flex-1 text-left rounded-xl p-3 border transition-colors cursor-pointer space-y-1",
+            className: "w-full flex-1 text-left rounded-lg p-3 border transition-colors cursor-pointer space-y-1",
           },
           h(
             "div",
@@ -649,8 +640,8 @@ function ActivityTimelineChart({
         : [
             ...buckets.map((b, i) => {
               const slotW = 444 / buckets.length;
-              const barW = Math.max(10, slotW - 7);
-              const x = 28 + i * slotW + 3.5;
+              const barW = Math.min(18, Math.max(8, slotW - 11));
+              const x = 28 + i * slotW + (slotW - barW) / 2;
               const plotH = 84;
               const okH = (b.ok / maxTotal) * plotH;
               const warnH = (b.warn / maxTotal) * plotH;
@@ -3145,10 +3136,10 @@ function LiveFleetMap({
                     y: p.y,
                     width: p.w,
                     height: p.h,
-                    rx: 9,
+                    rx: 7,
                     fill: isSel ? palette.accentBg : palette.nodeBg,
-                    stroke: isSel || isHov ? palette.accentStroke : act.kind === "specialist" ? palette.accentBorder : palette.nodeStroke,
-                    strokeWidth: isSel ? 1.8 : 1.1,
+                    stroke: isSel || isHov ? palette.accentStroke : palette.nodeStroke,
+                    strokeWidth: isSel ? 1.6 : 1,
                   }),
                   act.state === "running"
                     ? h("circle", { cx: p.x + 15, cy: p.y + 18, r: 7, fill: dot, opacity: 0.22 })
@@ -3190,10 +3181,10 @@ function LiveFleetMap({
                     y: p.y,
                     width: p.w,
                     height: p.h,
-                    rx: 10,
-                    fill: isSel ? palette.accentBg : hb.isCloud ? palette.accentBg : palette.nodeBg,
-                    stroke: isSel || isHov ? palette.accentStroke : hb.isCloud ? palette.accentBorder : palette.nodeStroke,
-                    strokeWidth: isSel ? 1.8 : 1.25,
+                    rx: 7,
+                    fill: isSel ? palette.accentBg : palette.nodeBg,
+                    stroke: isSel || isHov ? palette.accentStroke : palette.nodeStroke,
+                    strokeWidth: isSel ? 1.6 : 1,
                   }),
                   h("circle", { cx: p.x + 15, cy: p.y + 22, r: 4, fill: dot }),
                   h("text", { x: p.x + 26, y: p.y + 25, fill: palette.textStrong, fontSize: 12, fontWeight: 700 }, hb.label),
@@ -3232,10 +3223,10 @@ function LiveFleetMap({
                     y: p.y,
                     width: p.w,
                     height: p.h,
-                    rx: 10,
-                    fill: isSel ? palette.accentBg : sf.isCloud ? palette.accentBg : palette.nodeBg,
-                    stroke: isSel || isHov ? palette.accentStroke : sf.isCloud ? palette.accentBorder : palette.nodeStroke,
-                    strokeWidth: isSel ? 1.8 : 1.15,
+                    rx: 7,
+                    fill: isSel ? palette.accentBg : palette.nodeBg,
+                    stroke: isSel || isHov ? palette.accentStroke : palette.nodeStroke,
+                    strokeWidth: isSel ? 1.6 : 1,
                   }),
                   h("circle", { cx: p.x + 15, cy: p.y + 20, r: 3.8, fill: dot }),
                   h("text", { x: p.x + 26, y: p.y + 23, fill: palette.textStrong, fontSize: 11.5, fontWeight: 600 }, sf.label),
@@ -4475,19 +4466,23 @@ function KiroObservatoryApp() {
       ),
     ),
 
-    // 2-SECOND PLAIN-ENGLISH SYSTEM VERDICT BANNER (fixed min-height prevents CLS)
+    // 2-SECOND PLAIN-ENGLISH SYSTEM VERDICT BANNER (restrained editorial status strip, zero tinted flood)
     h(
       "div",
       {
-        className: "rounded-xl px-4 py-3 border flex flex-wrap items-center justify-between gap-3 min-h-[68px]",
-        style:
-          verdictTone === "ok"
-            ? { background: palette.okBg, borderColor: palette.okBorder }
-            : verdictTone === "warn"
-              ? { background: palette.warnBg, borderColor: palette.warnBorder }
-              : verdictTone === "danger"
-                ? { background: palette.dangerBg, borderColor: palette.dangerBorder }
-                : { background: palette.nodeBg, borderColor: palette.nodeStroke },
+        className: "rounded-lg px-4 py-3 border bg-card flex flex-wrap items-center justify-between gap-3 min-h-[64px]",
+        style: {
+          borderColor: palette.nodeStroke,
+          borderLeftWidth: "3px",
+          borderLeftColor:
+            verdictTone === "ok"
+              ? palette.okStroke
+              : verdictTone === "warn"
+                ? palette.warnStroke
+                : verdictTone === "danger"
+                  ? palette.dangerStroke
+                  : palette.mutedStroke,
+        },
       },
       h(
         "div",
@@ -4594,10 +4589,10 @@ function KiroObservatoryApp() {
         )
       : null,
 
-    // 4 CLEAR NAVIGATION TABS
+    // 4 CLEAR NAVIGATION TABS (editorial hairline underline tabs)
     h(
       "div",
-      { className: "flex flex-wrap gap-1.5 border-b border-border pb-2.5", role: "tablist", "aria-label": "Observatory views" },
+      { className: "flex flex-wrap gap-5 border-b border-border", role: "tablist", "aria-label": "Observatory views" },
       ...[
         { id: "overview", label: "Overview & Telemetry", Icon: Activity },
         { id: "memory", label: "Memory & Cloud Vault", Icon: Database },
@@ -4613,12 +4608,12 @@ function KiroObservatoryApp() {
             role: "tab",
             "aria-selected": active,
             onClick: () => setTab(id),
-            style: active ? { color: palette.accentText, background: palette.accentBg, borderColor: palette.accentBorder } : undefined,
-            className: `px-3.5 py-1.5 rounded-md text-[13px] font-medium cursor-pointer inline-flex items-center gap-1.5 border transition-colors ${
-              active ? "" : "bg-transparent text-muted border-transparent hover:text-text hover:bg-bg-elevated"
+            style: active ? { color: palette.textStrong, borderBottomColor: palette.accentStroke } : { borderBottomColor: "transparent" },
+            className: `px-0.5 pb-2.5 pt-1 text-[13px] cursor-pointer inline-flex items-center gap-1.5 border-0 border-b-2 bg-transparent transition-colors -mb-px ${
+              active ? "font-semibold" : "font-medium text-muted hover:text-text"
             }`,
           },
-          h(Icon, { size: 14 }),
+          h(Icon, { size: 14, style: active ? { color: palette.accentStroke } : undefined }),
           label,
         );
       }),
@@ -4636,8 +4631,12 @@ function KiroObservatoryApp() {
           h(
             "div",
             {
-              className: "border rounded-xl px-4 py-3 shadow-none flex flex-wrap items-center justify-between gap-3",
-              style: { borderColor: palette.accentBorder, background: palette.nodeBg },
+              className: "border rounded-lg px-4 py-3 bg-card flex flex-wrap items-center justify-between gap-3",
+              style: {
+                borderColor: palette.nodeStroke,
+                borderLeftWidth: "3px",
+                borderLeftColor: latestInspectableDecision.isRecordedExample ? palette.mutedStroke : palette.dangerStroke,
+              },
             },
             h(
               "div",
@@ -4727,11 +4726,8 @@ function KiroObservatoryApp() {
             "div",
             {
               id: "hardening-queue",
-              className: "border rounded-xl p-4 shadow-none space-y-3 min-h-[118px]",
-              style:
-                openFailures.length > 0
-                  ? { borderColor: palette.warnBorder, background: palette.nodeBg }
-                  : { borderColor: palette.nodeStroke, background: palette.nodeBg },
+              className: "border rounded-lg p-4 bg-card space-y-3 min-h-[118px]",
+              style: { borderColor: palette.nodeStroke },
             },
             h(
               "div",

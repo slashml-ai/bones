@@ -7,7 +7,7 @@ export const grimoireManifest: DomainManifest = {
   name: "Grimoire Crew",
   tagline: "5-stage enterprise compliance crew: redaction, supersede chains, PreToolUse gates & GDPR",
   badge: "App 2 | Enterprise Ops & Compliance Crew",
-  accentHex: "#0f766e",
+  accentHex: "#3456ae",
   defaultPort: 4012,
   defaultNamespacePrefix: "grimoire",
   missionRunner: runGrimoireMission,

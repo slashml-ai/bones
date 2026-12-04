@@ -7,7 +7,7 @@ export const necromancerManifest: DomainManifest = {
   name: "Necromancer Crew",
   tagline: "5-stage autonomous incident triage, PreToolUse code guardrails & real sandbox CI",
   badge: "App 1 | Software Engineering Crew",
-  accentHex: "#38bdf8",
+  accentHex: "#4e7c92",
   defaultPort: 4011,
   defaultNamespacePrefix: "necromancer",
   repoRoot: "apps/necromancer-crew/sample-repo",

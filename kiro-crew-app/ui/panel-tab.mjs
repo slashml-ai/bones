@@ -23,10 +23,10 @@ export default function BonesVaultPanelTab() {
   const api = useAppApi ? useAppApi() : null;
   const theme = useTheme ? useTheme() : { mode: "light" };
   const isDark = detectIsDark(theme);
-  const accentText = isDark ? "#5eead4" : "#0f766e";
-  const accentBg = isDark ? "rgba(20,184,166,0.16)" : "rgba(15,118,110,0.10)";
-  const accentBorder = isDark ? "rgba(45,212,191,0.40)" : "rgba(15,118,110,0.34)";
-  const accentStroke = isDark ? "#2dd4bf" : "#0f766e";
+  const accentText = isDark ? "#8ca8ec" : "#26428b";
+  const accentBg = isDark ? "rgba(52,86,174,0.16)" : "rgba(52,86,174,0.08)";
+  const accentBorder = isDark ? "rgba(124,154,232,0.32)" : "rgba(52,86,174,0.24)";
+  const accentStroke = isDark ? "#6d8ce0" : "#3456ae";
   const trackBg = isDark ? "rgba(255,255,255,0.10)" : "rgba(15,23,42,0.10)";
 
   const [namespace, setNamespace] = useState("kirocrew-guardian");
